@@ -1,845 +1,1451 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Afternoon Tea Salon &bull; Hania's British Fluency</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (typeof tailwind === 'undefined') {
-      document.write('<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"><\/script>');
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Hania's Peaceful English Sanctuary | Latest Lesson Transcript & Vocabulary</title>
 
-  <!-- Three.js for 3D Physics and Leaves -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    if (typeof THREE === 'undefined') {
-      document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
-    }
-  </script>
-
-  <!-- Google Fonts: Luxury English Tea & Girly Calligraphy -->
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Custom Tea Salon Stylesheet -->
-  <link rel="stylesheet" href="assets/css/tea-salon.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
 </head>
-<body class="min-h-screen text-slate-800 antialiased flex flex-col relative selection:bg-pink-200 selection:text-pink-900">
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
 
-  <!-- Fullscreen Ambient 3D Leaf Physics Background (Three.js) -->
-  <div id="leafCanvasContainer" title="3D Ambient Falling Leaves & Petals"></div>
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
 
-  <!-- Delicate Vintage Rose & Porcelain Top Banner -->
-  <header class="bg-gradient-to-r from-pink-50 via-rose-50 to-pink-100 border-b border-pink-200/80 sticky top-0 z-40 backdrop-blur-md shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      
-      <!-- Brand & Student Profile -->
-      <div class="flex items-center space-x-3.5">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-400 via-rose-400 to-amber-300 text-white flex items-center justify-center text-xl shadow-md border-2 border-white">
-          <span>🫖</span>
-          <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-pink-500"></span>
-          </span>
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          D
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base font-bold text-pink-950 font-serif-luxury tracking-wide">English Afternoon Tea Salon</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-200 text-pink-800 border border-pink-300/80 shadow-xs">
-              Week 1 Masterclass
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Diego's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 02 • The 16-Second Pitch, Economic Debate, Two Truths and a Lie & Game of Life
             </span>
           </div>
-          <p class="text-xs text-pink-800/80 font-medium">
-            Student: <span class="text-pink-950 font-bold">Hania ✨</span> &bull; Tutor: <span class="text-pink-950 font-semibold">Lewis O. 🇬🇧</span>
-          </p>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
         </div>
       </div>
 
-      <!-- Quick Action Buttons -->
-      <div class="flex items-center gap-2 text-xs">
-        <a href="ft-lesson-1.html" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white font-semibold transition flex items-center gap-1.5 shadow-sm hover:shadow-md"><span>📰</span> FT Pre-Reading: Lesson 1</a>
-        <a href="unpacking.html" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold transition flex items-center gap-1.5 shadow-sm hover:shadow-md">
-          <span>📦</span> Sunday Mission: Unpacking
-        </a>
-        <button onclick="window.TeaPhysics.toggleAmbient()" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-pink-700 border border-pink-300 font-semibold transition flex items-center gap-1.5 shadow-sm hover:shadow">
-          <span>🍃</span> Toggle 3D Leaves
-        </button>
-        <a href="#labSection" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold transition flex items-center gap-1.5 shadow-sm hover:shadow-md">
-          <span>✨</span> 3D Physics Lab
-        </a>
-      </div>
-    </div>
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
 
-    <!-- Navigation Ribbon -->
-    <div class="border-t border-pink-200/50 bg-white/70">
-      <div class="max-w-5xl mx-auto px-4 overflow-x-auto no-scrollbar">
-        <nav class="flex space-x-2 py-2 text-xs font-semibold text-pink-900/80">
-          <a href="ft-lesson-1.html" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-1 font-bold">📰 FT Lesson 1 Reading</a>
-          <a href="unpacking.html" class="px-3 py-1 rounded-lg bg-pink-200/90 text-pink-950 hover:bg-pink-300 transition flex items-center gap-1 font-bold">📦 Sunday Unpacking</a>
-          <a href="#overviewSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">🌸 Overview</a>
-          <a href="#labSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">🍃 3D Leaf Physics Lab</a>
-          <a href="#sprintSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">⏱️ Anti-Translation Sprint</a>
-          <a href="#preferenceSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">☕ Nuanced Preferences</a>
-          <a href="#pronunciationSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">🎶 Schwa & Catenation</a>
-          <a href="#memorySection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">🎴 Memory Match Game</a>
-          <a href="#boothSection" class="px-3 py-1 rounded-lg hover:bg-pink-100 hover:text-pink-950 transition flex items-center gap-1">🎙️ Voice Recording Booth</a>
-        </nav>
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Body -->
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-10 z-20">
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
 
-    <!-- Hero / Welcome Greeting -->
-    <section id="overviewSection" class="porcelain-card p-6 md:p-8 relative overflow-hidden">
-      <!-- Decorative floral background watermarks -->
-      <div class="absolute -right-8 -bottom-10 opacity-15 text-9xl pointer-events-none select-none">
-        🌸
-      </div>
-      <div class="relative z-10 max-w-2xl">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-700 border border-pink-200 mb-3 font-serif-luxury tracking-wide">
-          ✨ Welcome to Your British English Salon, Hania
-        </span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-pink-950 font-serif-luxury tracking-tight leading-snug">
-          British English Rhythm, Connected Speech & Conversational Agility
-        </h2>
-        <p class="text-sm md:text-base text-pink-900/80 mt-2.5 leading-relaxed font-garamond text-lg">
-          Pour yourself a fresh cup of tea, relax, and let go of mental translation! In this masterclass, we train your instantaneous conversational reflexes using the 3-second speed matrix, authentic British understated nuance, musical stress-timing, and consonant-to-vowel catenation.
-        </p>
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
 
-        <!-- Quick lesson statistics badge bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-pink-200/70">
-          <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-200/60 text-center">
-            <span class="block text-xl font-bold text-pink-600 font-serif-luxury">10</span>
-            <span class="text-[11px] font-medium text-pink-800">Concept Triggers</span>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Dialogue Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-200/60 text-center">
-            <span class="block text-xl font-bold text-rose-600 font-serif-luxury">3s</span>
-            <span class="text-[11px] font-medium text-rose-800">Sprint Reflex</span>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">52 Items</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & Spanish equivalents</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-200/60 text-center">
-            <span class="block text-xl font-bold text-amber-600 font-serif-luxury">3 Tiers</span>
-            <span class="text-[11px] font-medium text-amber-800">British Nuance</span>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">12 Fixes</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted speech-to-text errors & 6 phrasing polishes</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-200/60 text-center">
-            <span class="block text-xl font-bold text-emerald-600 font-serif-luxury">/ə/</span>
-            <span class="text-[11px] font-medium text-emerald-800">Schwa Flow</span>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Masterclass</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Topics & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Stage breakdowns, flashcards & quiz</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SUNDAY HOMEWORK SECTION: UNPACKING TO LEVEL 2 & VOCABULARY -->
-    <section id="sundayHomeworkSection" class="porcelain-card p-6 md:p-8 bg-gradient-to-br from-pink-50/90 via-rose-50/90 to-purple-50/90 border-2 border-pink-300/80 shadow-lg relative overflow-hidden">
-      <!-- Watermark -->
-      <div class="absolute -right-6 -bottom-6 opacity-10 text-9xl pointer-events-none select-none">
-        📦
-      </div>
-
-      <div class="relative z-10 space-y-6">
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-pink-200/70">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-pink-500 text-white shadow-xs mb-2">
-              <span>🎯</span> Sunday Lesson Homework Mission
-            </div>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-pink-950 font-serif-luxury">
-              Play Unpacking: Complete Up to Level 2 (2004) 📦🌸
-            </h2>
-            <p class="text-xs md:text-sm text-pink-900/80 mt-1 max-w-2xl leading-relaxed">
-              Hi Hania! For our Sunday English lesson with Lewis, your mission is to download the game, unpack it, and play through <strong>Level 1 (1997)</strong> and <strong>Level 2 (2004)</strong>. As you unpack her first university shared flat, use the interactive vocabulary guide below!
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
-            <a href="https://github.com/log210788/Hania/releases/download/live/Unpacking.FitGirl.Repack.7z" 
-               download
-               class="px-5 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-xs shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 whitespace-nowrap">
-              <span>⬇️</span> Download Game (273 MB)
-            </a>
-            <a href="unpacking.html" 
-               class="px-4 py-3 rounded-xl bg-white hover:bg-pink-50 text-pink-700 font-bold text-xs border border-pink-300 shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
-              <span>🚀</span> Full Companion Page &rarr;
-            </a>
-          </div>
-        </div>
-
-        <!-- 3-Step Quick Guide -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div class="bg-white/80 p-3 rounded-xl border border-pink-200/70">
-            <span class="font-bold text-pink-900 block mb-0.5">1. Download &amp; Extract</span>
-            <p class="text-slate-600">Download the 7z release file above, right-click and extract with 7-Zip or WinRAR.</p>
-          </div>
-          <div class="bg-white/80 p-3 rounded-xl border border-pink-200/70">
-            <span class="font-bold text-pink-900 block mb-0.5">2. Play Through Level 2</span>
-            <p class="text-slate-600">Complete Level 1 (childhood bedroom) and Level 2 (2004 shared flat: bedroom, kitchen &amp; bathroom).</p>
-          </div>
-          <div class="bg-white/80 p-3 rounded-xl border border-pink-200/70">
-            <span class="font-bold text-pink-900 block mb-0.5">3. Sunday Discussion</span>
-            <p class="text-slate-600">Practice describing where you put items using spatial prepositions and British RP elision!</p>
-          </div>
-        </div>
-
-        <!-- Level 2 Room-by-Room Vocabulary Soundboard -->
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base font-bold text-pink-950 flex items-center gap-2">
-              <span>🔊</span> Level 2 Vocabulary While You Play:
-            </h3>
-            <span class="text-[11px] font-semibold text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full">
-              Click 🔊 to hear British RP
-            </span>
-          </div>
-
-          <!-- Room Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            
-            <!-- Bedroom -->
-            <div class="bg-white/95 rounded-2xl p-4 border border-pink-200/80 shadow-xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <h4 class="text-xs font-bold text-pink-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🛏️</span> The Bedroom
-                  </h4>
-                  <span class="text-[10px] bg-pink-50 text-pink-800 px-2 py-0.5 rounded font-semibold">2004</span>
-                </div>
-                <ul class="space-y-2 text-xs">
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Duvet:</strong>
-                      <span class="text-slate-600 block">"Spread across the double bed"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Spread smoothly across the double bed')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Coat Hangers:</strong>
-                      <span class="text-slate-600 block">"Hooked onto the wardrobe rail"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Hooked neatly onto the wardrobe rail')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Desk Lamp:</strong>
-                      <span class="text-slate-600 block">"Positioned at the desk corner"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Positioned at the desk corner')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Private Diary:</strong>
-                      <span class="text-slate-600 block">"Tucked in the bottom drawer"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Tucked discreetly into the bottom drawer')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Acoustic Guitar:</strong>
-                      <span class="text-slate-600 block">"Propped beside the wardrobe"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Propped up beside the wardrobe')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Kitchen -->
-            <div class="bg-white/95 rounded-2xl p-4 border border-pink-200/80 shadow-xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <h4 class="text-xs font-bold text-pink-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🍳</span> The Kitchen
-                  </h4>
-                  <span class="text-[10px] bg-pink-50 text-pink-800 px-2 py-0.5 rounded font-semibold">2004</span>
-                </div>
-                <ul class="space-y-2 text-xs">
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Electric Kettle:</strong>
-                      <span class="text-slate-600 block">"Sitting on the kitchen worktop"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Stationed on the kitchen worktop beside the socket')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Porcelain Mugs:</strong>
-                      <span class="text-slate-600 block">"Stored in the overhead cupboard"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Stored in the overhead cupboard')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Cutlery Tray:</strong>
-                      <span class="text-slate-600 block">"Slid into the shallow top drawer"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Slid into the shallow top drawer')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Frying Pan:</strong>
-                      <span class="text-slate-600 block">"Stowed on the bottom pot shelf"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Stowed on the bottom shelf of the pots cabinet')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Chopping Board:</strong>
-                      <span class="text-slate-600 block">"Leaned against the tiled backsplash"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Leaned upright against the tiled kitchen backsplash')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Bathroom -->
-            <div class="bg-white/95 rounded-2xl p-4 border border-pink-200/80 shadow-xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <h4 class="text-xs font-bold text-pink-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🛁</span> The Bathroom
-                  </h4>
-                  <span class="text-[10px] bg-pink-50 text-pink-800 px-2 py-0.5 rounded font-semibold">2004</span>
-                </div>
-                <ul class="space-y-2 text-xs">
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Toothbrush Tumbler:</strong>
-                      <span class="text-slate-600 block">"Resting beside the washbasin"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Resting on the vanity ledge beside the washbasin')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Bath Towel:</strong>
-                      <span class="text-slate-600 block">"Hanging across the towel rail"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Hanging unfolded across the heated towel rail')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Shampoo Bottle:</strong>
-                      <span class="text-slate-600 block">"Standing in the shower caddy"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Standing upright inside the wire shower caddy')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Hairdryer:</strong>
-                      <span class="text-slate-600 block">"Coiled up in the under-sink basket"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Coiled up and stowed in the under-sink vanity cupboard')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                  <li class="flex items-start justify-between gap-1">
-                    <div>
-                      <strong class="text-slate-900">Moisturiser:</strong>
-                      <span class="text-slate-600 block">"Arranged in the mirrored cabinet"</span>
-                    </div>
-                    <button onclick="window.TeaAudio.speak('Arranged neatly on the mirrored medicine cabinet shelf')" class="text-xs p-1 hover:scale-110 transition">🔊</button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- C1/C2 Advanced Extension & Level 3 Development Banner -->
-        <div class="p-5 rounded-2xl bg-gradient-to-r from-rose-100/90 via-pink-100/80 to-purple-100/90 border-2 border-rose-300/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-start gap-3.5">
-            <span class="text-3xl p-2.5 bg-white rounded-2xl shadow-xs border border-pink-200">💎</span>
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-rose-600 to-purple-600 text-white px-2.5 py-0.5 rounded-full">
-                  Advanced C1 &bull; C2 Extension
-                </span>
-                <span class="text-xs font-bold text-pink-950">Level 2 In-Depth &bull; Development into Level 3 (2007)</span>
-              </div>
-              <p class="text-xs text-pink-900/80 mt-1 max-w-xl leading-relaxed">
-                Explore sophisticated spatial collocations (<em>nestle snugly</em>, <em>perch precariously</em>), roommate diplomacy, and analytical questions on how the protagonist's identity, independence, and career mature from Level 2 (2004) into Level 3 (2007).
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
-            <a href="unpacking.html#level3Vocab" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-bold text-xs shadow-sm transition transform hover:-translate-y-0.5 whitespace-nowrap flex items-center justify-center gap-1.5"><span>👑</span> Level 3 Lexicon &rarr;</a>
-            <a href="unpacking.html#advancedMasterclass" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-xs shadow-sm transition transform hover:-translate-y-0.5 whitespace-nowrap flex items-center justify-center gap-1.5">
-              <span>💎</span> Spatial Masterclass &rarr;
-            </a>
-            <a href="unpacking.html#sundayDebateSection" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm transition transform hover:-translate-y-0.5 whitespace-nowrap flex items-center justify-center gap-1.5">
-              <span>💬</span> Level 2 &amp; 3 Questions &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: 3D Leaf Physics & English Tea Salon Laboratory -->
-    <section id="labSection" class="porcelain-card p-6 relative">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">3D WebGL & Physics Engine</span>
-          <h3 class="text-xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-            <span>🫖</span> The 3D English Tea & Falling Leaf Laboratory
-          </h3>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="window.TeaPhysics.scatterLab(); window.TeaAudio.playCupClink();" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 border border-pink-300 text-xs font-semibold transition flex items-center gap-1 shadow-xs">
-            <span>🍃</span> Scatter Leaves
-          </button>
-          <button onclick="const active = window.TeaPhysics.swirlLab(); this.classList.toggle('bg-rose-600', active); this.classList.toggle('text-white', active); window.TeaAudio.playTeaBell();" class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
-            <span>🌪️</span> Tea Whirlwind Vortex
-          </button>
-        </div>
-      </div>
-
-      <p class="text-xs text-pink-900/80 mb-3 font-garamond text-base">
-        Interact with true 3D tea leaves and rose petals! Drag with your mouse to rotate the tea porcelain saucer and cup, or click to unleash air bursts and watch aerodynamic fluttering in action.
-      </p>
-
-      <!-- 3D Canvas Viewport -->
-      <div class="relative w-full h-[420px] rounded-2xl overflow-hidden border-2 border-pink-200/90 shadow-inner bg-gradient-to-b from-pink-50/50 to-rose-100/50">
-        <canvas id="labCanvas" class="w-full h-full block"></canvas>
-        
-        <!-- Overlay Instructions -->
-        <div class="absolute bottom-3 left-3 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-pink-200 text-[11px] text-pink-900 pointer-events-none flex items-center gap-1.5 shadow-sm">
-          <span>👆</span> <em>Click & drag to orbit & fling leaves in 3D</em>
-        </div>
-
-        <!-- Interactive Physics Controls Toolbar -->
-        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md p-2.5 rounded-2xl border border-pink-200 shadow-md text-xs space-y-2 max-w-[200px]">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-pink-700">Botanical Variety:</label>
-            <select onchange="window.TeaPhysics.changeLabLeafType(this.value); window.TeaAudio.playCupClink();" class="mt-0.5 w-full text-xs rounded-lg border-pink-200 bg-pink-50/70 text-pink-950 p-1 font-medium">
-              <option value="all">🌸 All Botanicals (Mix)</option>
-              <option value="tea">🍃 Ceylon Green Tea</option>
-              <option value="rose">🌹 English Rose Petals</option>
-              <option value="jasmine">✨ Golden Jasmine</option>
-              <option value="earlgrey">🍂 Earl Grey Bergamot</option>
-            </select>
-          </div>
-          <div>
-            <div class="flex justify-between text-[10px] font-bold text-pink-700 uppercase">
-              <span>Gravity:</span>
-              <span id="gravityVal">Earth Tea</span>
-            </div>
-            <input type="range" min="0" max="0.25" step="0.01" value="0.08" oninput="window.TeaPhysics.setGravity(this.value); document.getElementById('gravityVal').textContent = this.value == 0 ? 'Zero-G' : (this.value > 0.15 ? 'Heavy' : 'Floaty');" class="w-full accent-pink-500 h-1.5 bg-pink-200 rounded-lg cursor-pointer">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: Anti-Translation 3-Second Speed Matrix Sprint -->
-    <section id="sprintSection" class="porcelain-card p-6 md:p-8 relative">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">Conversational Reflex Module</span>
-          <h3 class="text-xl md:text-2xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-            <span>⏱️</span> Anti-Translation Speed Matrix Sprint
-          </h3>
-        </div>
-        <button id="sprintAudioBtn" class="px-3.5 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 border border-pink-300 text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
-          <span>🔊</span> Pronounce Word
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Natural Strengths</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Masterclass Topics & Strategy</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
         </button>
       </div>
+    </nav>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <!-- Target Trigger Card -->
-        <div class="md:col-span-7 bg-white/80 rounded-2xl p-6 border border-pink-200/80 shadow-sm relative">
-          <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
-            <span class="text-xs font-bold text-pink-600 uppercase tracking-wider font-serif-luxury">Active Challenge Word</span>
-            <span id="sprintTriggerIpa" class="text-xs font-mono text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">/kəmˈpleɪsənsi/</span>
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Speaking Workshop — With Vocabulary Explained Right In Context
+            </h2>
           </div>
-
-          <h4 id="sprintTriggerWord" class="text-3xl font-extrabold text-pink-950 font-serif-luxury tracking-wide mb-2">
-            Complacency
-          </h4>
-          <p id="sprintTriggerMeaning" class="text-sm text-slate-700 font-garamond text-lg leading-snug">
-            Dangerous uncritical satisfaction when unaware of impending risks.
-          </p>
-
-          <!-- 3-Angle Formulas Accordion Preview -->
-          <div class="mt-5 space-y-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-pink-50/70 border border-pink-200/80">
-              <span class="font-bold text-pink-900 uppercase text-[10px] tracking-wider">Formula 1 (Functional):</span>
-              <p id="formula1Text" class="text-slate-700 italic mt-0.5">It essentially refers to a state or situation where people become so comfortable that they ignore warning signs.</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
-              <span class="font-bold text-rose-900 uppercase text-[10px] tracking-wider">Formula 2 (Contrast):</span>
-              <p id="formula2Text" class="text-slate-700 italic mt-0.5">It's practically the polar opposite of vigilance—instead of staying proactive, people relax.</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
-              <span class="font-bold text-amber-900 uppercase text-[10px] tracking-wider">Formula 3 (Real-World Vignette):</span>
-              <p id="formula3Text" class="text-slate-700 italic mt-0.5">Picture a market leader that stops innovating until a competitor suddenly overtakes them.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Countdown & Speaking Timer -->
-        <div class="md:col-span-5 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-pink-50 to-rose-100/70 rounded-2xl border-2 border-pink-200 text-center shadow-inner">
-          <span id="sprintTimerStatus" class="text-xs font-bold text-pink-900 mb-2">Ready for the 3-Second Challenge?</span>
-          
-          <div class="w-28 h-28 rounded-full bg-white border-4 border-pink-300 shadow-md flex items-center justify-center my-3 relative">
-            <span id="sprintTimerDisplay" class="text-3xl font-extrabold text-pink-700 font-serif-luxury">3s</span>
-          </div>
-
-          <p class="text-[11px] text-pink-800/80 max-w-xs mb-4">
-            Rule: Open your mouth within 3 seconds and speak in fluid English for 25 seconds. Do not look for foreign translations!
-          </p>
-
-          <div class="flex items-center gap-2 w-full">
-            <button id="sprintStartBtn" class="flex-1 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs transition shadow-md">
-              🌸 Begin 3-Second Sprint
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="Hania" id="opt-student-speaker">Hania's Turns Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
             </button>
-            <button id="sprintNextBtn" class="px-3 py-2.5 rounded-xl bg-white hover:bg-pink-50 text-pink-700 border border-pink-300 font-semibold text-xs transition shadow-sm">
-              🎲 Random
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
             </button>
           </div>
         </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
       </div>
 
-      <!-- 10 High-Frequency Concept Triggers Complete Grid -->
-      <div class="mt-8 pt-6 border-t border-pink-200">
-        <h4 class="text-sm font-bold uppercase tracking-wider text-pink-800 font-serif-luxury mb-4 flex items-center gap-2">
-          <span>📚</span> Complete Week 1 Concept Trigger Matrix (10 Words)
-        </h4>
-        <div id="conceptTriggersAccordion" class="space-y-3">
-          <!-- Populated dynamically via JS -->
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4 shadow-sm" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2 border-b border-[#e6decb] pb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold flex items-center gap-1.5">
+                <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
+                Vocabulary Spotlight
+              </span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">🇪🇸 Conexión en español:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- SECTION 3: The Afternoon Tea Nuanced Preference Matrix -->
-    <section id="preferenceSection" class="porcelain-card p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">Authentic British Discourse</span>
-          <h3 class="text-xl md:text-2xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-            <span>☕</span> The "Afternoon Tea" Nuanced Preference Matrix
-          </h3>
-        </div>
-        <span class="text-xs text-pink-800 font-medium bg-pink-100 px-3 py-1 rounded-full border border-pink-200">
-          Beyond "I like it" & "I don't like it"
-        </span>
-      </div>
-
-      <!-- The 3 Tiers Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        
-        <!-- Tier 1: Enthusiastic Endorsement -->
-        <div class="p-5 rounded-2xl bg-gradient-to-b from-pink-50 to-pink-100/60 border-2 border-pink-300 shadow-sm flex flex-col justify-between">
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
           <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-lg">👑</span>
-              <h4 class="font-bold text-pink-900 font-serif-luxury text-sm">Enthusiastic Endorsement</h4>
-            </div>
-            <p class="text-xs text-pink-800/80 mb-3">Unreserved, elevated British delight and aesthetic match:</p>
-            <ul class="text-xs space-y-2 text-slate-800">
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="It's right up my street">
-                <span>&bull; <strong>"It's right up my street!"</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="I'm thoroughly impressed by that">
-                <span>&bull; <strong>"Thoroughly impressed by that."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="I'm a massive fan of it, quite frankly">
-                <span>&bull; <strong>"A massive fan of it, quite frankly."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-            </ul>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
           </div>
-          <span class="text-[10px] font-bold text-pink-600 mt-3 block text-right font-serif-luxury">High Praise ✨</span>
-        </div>
-
-        <!-- Tier 2: Understated British Approval -->
-        <div class="p-5 rounded-2xl bg-gradient-to-b from-rose-50 to-rose-100/60 border-2 border-rose-300 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-lg">☕</span>
-              <h4 class="font-bold text-rose-900 font-serif-luxury text-sm">Understated Warmth</h4>
-            </div>
-            <p class="text-xs text-rose-800/80 mb-3">Quintessential British modesty and gentle affection:</p>
-            <ul class="text-xs space-y-2 text-slate-800">
-              <li class="p-2 rounded-lg bg-white/90 border border-rose-200 flex items-center justify-between cursor-pointer hover:bg-rose-50" data-speak="It's not half bad, actually">
-                <span>&bull; <strong>"It's not half bad, actually."</strong></span>
-                <span class="text-[10px] text-rose-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-rose-200 flex items-center justify-between cursor-pointer hover:bg-rose-50" data-speak="It certainly ticks all the right boxes">
-                <span>&bull; <strong>"Ticks all the right boxes."</strong></span>
-                <span class="text-[10px] text-rose-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-rose-200 flex items-center justify-between cursor-pointer hover:bg-rose-50" data-speak="I wouldn't say no to that!">
-                <span>&bull; <strong>"I wouldn't say no to that!"</strong></span>
-                <span class="text-[10px] text-rose-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-rose-200 flex items-center justify-between cursor-pointer hover:bg-rose-50" data-speak="I'm quite partial to it, to be fair">
-                <span>&bull; <strong>"Quite partial to it, to be fair."</strong></span>
-                <span class="text-[10px] text-rose-600">🔊</span>
-              </li>
-            </ul>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
           </div>
-          <span class="text-[10px] font-bold text-rose-600 mt-3 block text-right font-serif-luxury">Affectionate Moderation 🍰</span>
         </div>
-
-        <!-- Tier 3: Diplomatic Distance & Reservations -->
-        <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-50 to-pink-50 border-2 border-pink-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-lg">🌸</span>
-              <h4 class="font-bold text-pink-950 font-serif-luxury text-sm">Diplomatic Distance</h4>
-            </div>
-            <p class="text-xs text-pink-900/80 mb-3">Polite social distance without causing offense:</p>
-            <ul class="text-xs space-y-2 text-slate-800">
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="It's not quite my cup of tea">
-                <span>&bull; <strong>"Not quite my cup of tea."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="I can take it or leave it, to be fair">
-                <span>&bull; <strong>"Can take it or leave it."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="It leaves a little to be desired">
-                <span>&bull; <strong>"Leaves a little to be desired."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-              <li class="p-2 rounded-lg bg-white/90 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-50" data-speak="It's a bit much for my liking">
-                <span>&bull; <strong>"A bit much for my liking."</strong></span>
-                <span class="text-[10px] text-pink-600">🔊</span>
-              </li>
-            </ul>
-          </div>
-          <span class="text-[10px] font-bold text-amber-700 mt-3 block text-right font-serif-luxury">Polite Refusal 🫖</span>
-        </div>
-      </div>
-
-      <!-- Interactive Mini Tea-Tasting Quiz -->
-      <div class="bg-gradient-to-r from-pink-50 via-white to-pink-50 rounded-2xl p-5 border border-pink-200/90 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold text-pink-700 uppercase tracking-wider font-serif-luxury">
-            Interactive Quiz: Which Nuance Tier Does This Belong To?
-          </span>
-          <span class="text-xs font-bold text-pink-900 bg-pink-100 px-2 py-0.5 rounded-md">Score: <span id="quizScore">0</span></span>
-        </div>
-
-        <p id="quizPhraseText" class="text-lg md:text-xl font-bold text-slate-800 text-center my-3 font-serif-luxury">
-          "It's not half bad, to be fair."
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
-          <button class="quiz-tier-btn px-3 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs font-semibold transition" data-tier="enthusiastic">
-            👑 Enthusiastic Endorsement
-          </button>
-          <button class="quiz-tier-btn px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 text-xs font-semibold transition" data-tier="warm">
-            ☕ Understated Approval
-          </button>
-          <button class="quiz-tier-btn px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-semibold transition" data-tier="diplomatic">
-            🌸 Diplomatic Distance
-          </button>
-        </div>
-
-        <div id="quizFeedback" class="hidden"></div>
-        <div class="text-center mt-3">
-          <button id="quizNextBtn" class="hidden px-4 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold transition shadow-sm">
-            Next Phrase &rarr;
-          </button>
-        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
       </div>
     </section>
 
-    <!-- SECTION 4: Stress-Timed Rhythm, Schwa (/ə/) & Catenation -->
-    <section id="pronunciationSection" class="porcelain-card p-6 md:p-8">
-      <div class="mb-6">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">Pronunciation Architecture</span>
-        <h3 class="text-xl md:text-2xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-          <span>🎶</span> British Stress-Timed Rhythm, Schwa (/ə/) & Catenation
-        </h3>
-        <p class="text-xs text-pink-900/80 mt-1 font-garamond text-base">
-          British English is musical and stress-timed. Glide through unstressed syllables, squash them into the Schwa (/ə/), and connect words seamlessly.
-        </p>
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        
-        <!-- Stress-Timing & Schwa Card -->
-        <div class="bg-white/80 p-5 rounded-2xl border border-pink-200 shadow-sm">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-lg">👄</span>
-            <h4 class="font-bold text-pink-900 font-serif-luxury text-sm">The Neutral Vowel: Schwa (/ə/)</h4>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed mb-3">
-            Mouth completely relaxed, tongue resting in the center. Unstressed vowels become this gentle sound:
-          </p>
-          <div class="grid grid-cols-2 gap-2 text-xs font-medium">
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="community">
-              <span>c<span class="schwa-rose">o</span>mmunity (/kəˈmjuːnəti/)</span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="suppose">
-              <span>s<span class="schwa-rose">u</span>ppose (/səˈpəʊz/)</span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="observe">
-              <span><span class="schwa-rose">o</span>bserve (/əbˈzɜːv/)</span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="convince">
-              <span>c<span class="schwa-rose">o</span>nvince (/kənˈvɪns/)</span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-          </div>
-
-          <div class="mt-3 p-2.5 rounded-xl bg-rose-50/70 border border-rose-200 text-[11px] text-rose-900">
-            <strong>British County Endings:</strong> <em>Yorkshire, Hampshire, Oxfordshire</em> all end in the soft Schwa (/ʃə/)!
-          </div>
-        </div>
-
-        <!-- Consonant-to-Vowel Catenation Card -->
-        <div class="bg-white/80 p-5 rounded-2xl border border-pink-200 shadow-sm">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-lg">🎀</span>
-            <h4 class="font-bold text-pink-900 font-serif-luxury text-sm">Consonant-to-Vowel Catenation (`‿`)</h4>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed mb-3">
-            Words must not stop abruptly when the next word starts with a vowel sound. Link them together:
-          </p>
-          <div class="space-y-2 text-xs">
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="Hold on a second">
-              <span>Hold <span class="catenate-ribbon">‿</span> on <span class="catenate-ribbon">‿</span> a second &rarr; <em>/həʊl-dɒn/</em></span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="First of all">
-              <span>First <span class="catenate-ribbon">‿</span> of <span class="catenate-ribbon">‿</span> all &rarr; <em>/fɜː-stə-vɔːl/</em></span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="Turn out">
-              <span>Turn <span class="catenate-ribbon">‿</span> out &rarr; <em>/tɜː-naʊt/</em></span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-            <div class="p-2 rounded-lg bg-pink-50 border border-pink-200 flex items-center justify-between cursor-pointer hover:bg-pink-100" data-speak="Brush it off">
-              <span>Brush <span class="catenate-ribbon">‿</span> it <span class="catenate-ribbon">‿</span> off &rarr; <em>/brʌ-ʃɪ-tɒf/</em></span>
-              <span class="text-pink-600">🔊</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Practice Sentences Drill -->
-      <div class="p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-white to-pink-50 border border-pink-200">
-        <h4 class="font-bold text-pink-900 font-serif-luxury text-sm mb-3 flex items-center gap-2">
-          <span>📖</span> Cadence Drill Sentences (Click Any Sentence to Hear British RP Delivery):
-        </h4>
-        <div class="space-y-2 text-xs md:text-sm">
-          <div class="p-3 rounded-xl bg-white border border-pink-200 hover:border-pink-300 flex items-center justify-between cursor-pointer transition" data-speak="Hold on a second, let me think it over with a cup of tea.">
-            <span>1. <em>Hold <span class="catenate-ribbon">‿</span> on <span class="catenate-ribbon">‿</span> a second, let me think <span class="catenate-ribbon">‿</span> it <span class="catenate-ribbon">‿</span> over with <span class="catenate-ribbon">‿</span> a cup <span class="catenate-ribbon">‿</span> of tea.</em></span>
-            <span class="text-pink-600 font-semibold text-xs ml-2">🔊 Play</span>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-pink-200 hover:border-pink-300 flex items-center justify-between cursor-pointer transition" data-speak="First of all, the garden party turned out much better than expected.">
-            <span>2. <em>First <span class="catenate-ribbon">‿</span> of <span class="catenate-ribbon">‿</span> all, the garden party turned <span class="catenate-ribbon">‿</span> out much better than <span class="catenate-ribbon">‿</span> expected.</em></span>
-            <span class="text-pink-600 font-semibold text-xs ml-2">🔊 Play</span>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-pink-200 hover:border-pink-300 flex items-center justify-between cursor-pointer transition" data-speak="To be fair, she brushed it off as if nothing had happened.">
-            <span>3. <em>To be fair, she brushed <span class="catenate-ribbon">‿</span> it <span class="catenate-ribbon">‿</span> off <span class="catenate-ribbon">‿</span> as <span class="catenate-ribbon">‿</span> if nothing had happened.</em></span>
-            <span class="text-pink-600 font-semibold text-xs ml-2">🔊 Play</span>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-pink-200 hover:border-pink-300 flex items-center justify-between cursor-pointer transition" data-speak="Quite frankly, claiming they were unaware is a bit of a stretch.">
-            <span>4. <em>Quite frankly, claiming they were unaware <span class="catenate-ribbon">‿</span> is <span class="catenate-ribbon">‿</span> a bit <span class="catenate-ribbon">‿</span> of <span class="catenate-ribbon">‿</span> a stretch.</em></span>
-            <span class="text-pink-600 font-semibold text-xs ml-2">🔊 Play</span>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-pink-200 hover:border-pink-300 flex items-center justify-between cursor-pointer transition" data-speak="At the end of the day, we need an answer that suits everyone.">
-            <span>5. <em>At the <span class="catenate-ribbon">‿</span> end <span class="catenate-ribbon">‿</span> of the day, we need <span class="catenate-ribbon">‿</span> an <span class="catenate-ribbon">‿</span> answer that suits everyone.</em></span>
-            <span class="text-pink-600 font-semibold text-xs ml-2">🔊 Play</span>
-          </div>
-        </div>
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
       </div>
     </section>
 
-    <!-- SECTION 5: 16-Card Porcelain Tea Tin Memory Match Game -->
-    <section id="memorySection" class="porcelain-card p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">Live Preply Call-Out Game</span>
-          <h3 class="text-xl md:text-2xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-            <span>🎴</span> 16-Card Porcelain Tea Tin Memory Game
-          </h3>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="text-xs font-bold text-pink-900 bg-pink-100 px-3 py-1 rounded-full border border-pink-200">
-            Pairs Matched: <span id="matchedPairsCount">0</span> / 8
-          </span>
-          <button id="memoryResetBtn" class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-semibold transition shadow-sm">
-            🔄 Reshuffle Deck
-          </button>
-        </div>
-      </div>
-
-      <p class="text-xs text-pink-900/80 mb-6 font-garamond text-base">
-        Call out two numbered tea tins (e.g. <em>"Tin #3 and Tin #11!"</em>). When revealed, deliver an instantaneous definition or reaction in British English!
-      </p>
-
-      <!-- 16-Card Grid (4x4) -->
-      <div id="memoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-        <!-- Injected via salon-app.js -->
+    <!-- TAB 4: MASTERCLASS TOPICS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Masterclass Frameworks & Strategic Breakdowns</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
-    <!-- SECTION 6: In-Browser Voice Recording Booth -->
-    <section id="boothSection" class="porcelain-card p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 font-serif-luxury">Audio Self-Assessment Studio</span>
-          <h3 class="text-xl md:text-2xl font-bold text-pink-950 font-serif-luxury flex items-center gap-2">
-            <span>🎙️</span> Hania's Voice Recording Booth
-          </h3>
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-semibold text-stone-700 transition">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-xs font-semibold text-sage-800 transition">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-xs font-semibold text-white transition">Next →</button>
+          </div>
         </div>
-        <span class="text-xs text-pink-800 bg-pink-100 px-3 py-1 rounded-full border border-pink-200 font-medium">
-          Test Your Rhythm & Intonation
-        </span>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Concept to Our Lesson</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
       </div>
 
-      <p class="text-xs text-pink-900/80 mb-4 font-garamond text-base">
-        Record your 20-second definitions or read-aloud practice sentences. Watch the real-time waveform visualizer and listen back to fine-tune your stress-timed rhythm!
-      </p>
-
-      <div class="bg-gradient-to-b from-pink-50/70 to-rose-100/60 p-6 rounded-2xl border-2 border-pink-200/90 flex flex-col items-center justify-center text-center">
-        <!-- Live Waveform Visualizer -->
-        <canvas id="recordWaveformCanvas" width="400" height="70" class="w-full max-w-md h-16 rounded-xl bg-white/90 border border-pink-200 shadow-inner mb-4"></canvas>
-
-        <p id="recordStatus" class="text-xs font-semibold text-pink-900 mb-3">
-          Click below to start recording your voice note:
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button id="recordAudioBtn" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs transition shadow-md flex items-center gap-2">
-            <span>🎙️</span> Record Voice Note
-          </button>
+      <!-- 3 Thoughtful Conversation Prompts -->
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-2 text-autumn-800 font-serif font-bold text-2xl">
+          <i data-lucide="coffee" class="w-5 h-5 text-autumn-600"></i>
+          <span>3 Thoughtful Conversation Prompts for Hania (For Next Lesson)</span>
         </div>
-
-        <audio id="recordedAudioPlayback" controls class="hidden mt-4 max-w-sm w-full accent-pink-600"></audio>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 01 • The 16-Second Elevator Pitch</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Concise Persuasion Under Pressure</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Pick a workplace proposal, audio tech upgrade, or public policy idea. Set a 16-second timer and pitch your argument directly, anchoring your points around tangible citizen impact (quality of life), concrete actions, and measurable outcomes.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-autumn-500">
+            <span class="text-[11px] font-mono uppercase text-autumn-700 font-semibold">Prompt 02 • Conceptual Nuance</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Distinguishing Near-Synonyms</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Practice explaining the delicate boundary between two related philosophical or emotional states without using their direct names (e.g., <em>Knowledge</em> vs. <em>Wisdom</em>, <em>Ambition</em> vs. <em>Contentment</em>, or <em>Love</em> vs. <em>Attachment</em>). Highlight who benefits and where superficiality ends.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 03 • Storytelling with Suspense</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">The Strategic Narrative Twist</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Recount a surprising real-life experience (such as your Mallorca wedding encounter or meeting FC Barcelona staff). Structure your narrative so that the surprising identity or unexpected outcome is withheld until the very last sentence to build maximum curiosity.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Elegant English Afternoon Tea Footer -->
-  <footer class="border-t border-pink-200/80 bg-white/80 backdrop-blur-md py-6 mt-12 text-center text-xs text-pink-900/80">
-    <div class="max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
-      <p class="font-serif-luxury">
-        🌸 Hania's Executive British English Coaching Salon &bull; Modern RP / SSBE
-      </p>
-      <p class="font-medium">
-        Tutor: Lewis O. &bull; Preply Executive Accent Training 🇬🇧
-      </p>
-    </div>
-  </footer>
+  <script>
+    const LESSON_CONFIG = {
+      studentName: "Hania",
+      lessonNumber: "Latest Lesson",
+      lessonDate: "December 6, 2026",
+      lessonSubtitle: "Krisp AI Synced Transcript • 29 Turns • 4 Key Vocabulary Items",
+      l1FlagAndLabel: "🌍 Context Note:",
+      heroHeadingHtml: `Welcome, Hania — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
+      heroIntroText: "Here is your tidy transcript from December 6, 2026 with exact timestamps and 4 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "absolutely"
+    };
 
-  <!-- Application Logic Scripts -->
-  <script src="assets/js/tea-audio.js"></script>
-  <script src="assets/js/leaf-physics.js"></script>
-  <script src="assets/js/salon-app.js"></script>
+    const VOCAB_DB = {
+    "absolutely":  {
+                       "word":  "absolutely",
+                       "ipa":  "/ˌæb.səˈluːt.li/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "emotions",
+                       "def":  "Completely and without any doubt.",
+                       "quote":  "Louie (00:00): \"Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. H...\"",
+                       "es":  "absolutely",
+                       "turnId":  "turn-14",
+                       "time":  "00:00"
+                   },
+    "actually":  {
+                     "word":  "actually",
+                     "ipa":  "/ˈæk.tʃu.ə.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "In fact or really—often used to clarify or gently correct.",
+                     "quote":  "Louie (00:00): \"Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. H...\"",
+                     "es":  "actually",
+                     "turnId":  "turn-14",
+                     "time":  "00:00"
+                 },
+    "understand":  {
+                       "word":  "understand",
+                       "ipa":  "/ˌʌn.dəˈstænd/",
+                       "pos":  "verb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "To grasp the meaning, reason, or feeling of something.",
+                       "quote":  "Louie (00:00): \"Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, le...\"",
+                       "es":  "understand",
+                       "turnId":  "turn-1",
+                       "time":  "00:00"
+                   },
+    "recommend":  {
+                      "word":  "recommend",
+                      "ipa":  "/ˌrek.əˈmend/",
+                      "pos":  "verb",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "To suggest something as good, useful, or suitable.",
+                      "quote":  "Louie (00:00): \"Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, le...\"",
+                      "es":  "recommend",
+                      "turnId":  "turn-1",
+                      "time":  "00:00"
+                  }
+};
+    const TRANSCRIPT_TURNS = [
+    {
+        "id":  "turn-1",
+        "chapterId":  "chap-1",
+        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
+        "speaker":  "Louie",
+        "time":  "00:00",
+        "html":  "Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, let me turn on, okay, no problem. Okay. How are you doing? An hour to call out. I \u003cspan class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab(\u0027recommend\u0027)\"\u003erecommend\u003c/span\u003e. And I wanted to report about the director. So I start about work where a little. So that\u0027s but it\u0027s different because I know what is the entire of go in high school I never to that and allowed the works and know that they by re there all problem I mean. \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eUnderstand\u003c/span\u003e what you have feel about on your life. But I don\u0027t think that. Like tender based e. But, last year I used to. More and every one to the because I that\u0027s cra. So I was like, I have to, you know, a requested out like the book. But I was like, no, I\u0027m. One, I think. So let co give us like our way device capable including when we have improvement."
+    },
+    {
+        "id":  "turn-2",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "04:11",
+        "html":  "I don\u0027t know what happened, but you left the meeting."
+    },
+    {
+        "id":  "turn-3",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:13",
+        "html":  "That\u0027s super weird. One second, sorry..."
+    },
+    {
+        "id":  "turn-4",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "04:16",
+        "html":  "Maybe you clicked something."
+    },
+    {
+        "id":  "turn-5",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:20",
+        "html":  "Hello."
+    },
+    {
+        "id":  "turn-6",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "04:20",
+        "html":  "Yes. I can."
+    },
+    {
+        "id":  "turn-7",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:22",
+        "html":  "Wow, that is super strange. You probably can hear"
+    },
+    {
+        "id":  "turn-8",
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (04:25)",
+        "speaker":  "Speaker 3",
+        "time":  "04:25",
+        "html":  "Yes."
+    },
+    {
+        "id":  "turn-9",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:25",
+        "html":  "Yourself now. One second. Sorry. On..."
+    },
+    {
+        "id":  "turn-10",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 3",
+        "time":  "04:48",
+        "html":  "That\u0027s one of the..."
+    },
+    {
+        "id":  "turn-11",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:49",
+        "html":  "What is."
+    },
+    {
+        "id":  "turn-12",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 3",
+        "time":  "04:49",
+        "html":  "One of the most important things, by the way, is manufacturing."
+    },
+    {
+        "id":  "turn-13",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "04:56",
+        "html":  "Do... One second. Sorry."
+    },
+    {
+        "id":  "turn-14",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:00",
+        "html":  "Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. Here we go. Can you hear it better now? Strange. Very strange. I think I didn\u0027t touch anything, but my headphones disconnected somehow. I\u0027m just getting AI to run a check on my computer because I\u0027ve been doing something naughty this week. Not naughty, but I\u0027ve been doing remote access to your computer. Well, I\u0027ve been playing with that. Something really boring. But basically, when I remote access into my computer, I get a different display, and it\u0027s like I have two computers at the same time. I\u0027m not saying this is the cause, but when I can have my computer in front of me and I can have it on the phone, and it\u0027s running two different computers with the same computer, because normally it would mimic, right? It would mimic what\u0027s on the two screens, two mice, one mouse. GenAI. But now there are two mice and two different viewpoints for my one computer. So it\u0027s like having two computers in one. The idea is that when I\u0027m away, I can have a Google TV interface, but it\u0027s \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e the computer. Then, yeah, sorry, it\u0027s just checking out. I don\u0027t think that\u0027s what it is. I think it\u0027s... I don\u0027t know. Yours is XM5. I think yours is XM4. Yeah, you\u0027re \u003cspan class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab(\u0027absolutely\u0027)\"\u003eabsolutely\u003c/span\u003e right. Now I know what the problem is. Why I\u0027ve had this problem. It was until you just said... Now you get a black wire, an auxiliary cable with your XM5s, right? I always used them plugged in all the time, and then I left them at university, and I forgot to order another cable because... Thank you for reminding me. Thank you very much. That\u0027s... I always had them plugged in before, but now I don\u0027t. Yes, that\u0027s right. Why am I having this problem? Yeah, I\u0027m sorry. You were saying about the gossip and choosing someone. Yeah, but that... Yeah, it\u0027s like that. Yeah, it depends on what it is, but mostly... [Laughter]. [Laughter]. And we act outside that too. So, I knew that they came to 5, but I... I know how annoying it is. Yeah, me too. Does it sound echoey now? Can you speak one more time? I see the problem, I think what it is... How about now? Hello..."
+    },
+    {
+        "id":  "turn-15",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (07:41)",
+        "speaker":  "Hania",
+        "time":  "07:41",
+        "html":  "Let\u0027s see. I can hear myself."
+    },
+    {
+        "id":  "turn-16",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:45",
+        "html":  "What is going on? This is crazy. I don\u0027t... I\u0027ve been clicking anything, but I see the issue. It\u0027s probably here. Open volume mix. So... My computer says that everything is going through my headphones, but it\u0027s coming out of the monitor, which is really strange. Can you..."
+    },
+    {
+        "id":  "turn-17",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "08:16",
+        "html":  "No, I can hear it again. I hate wireless headphones for this kind of thing, that\u0027s why... Because it never works."
+    },
+    {
+        "id":  "turn-18",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "08:25",
+        "html":  "Here we go."
+    },
+    {
+        "id":  "turn-19",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "08:31",
+        "html":  "TED, I can hear myself."
+    },
+    {
+        "id":  "turn-20",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "08:33",
+        "html":  "How has this anything even happening?"
+    },
+    {
+        "id":  "turn-21",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "08:33",
+        "html":  "[Laughter] Now I can hear myself even more than before... Just in case your microphone is offering..."
+    },
+    {
+        "id":  "turn-22",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (08:54)",
+        "speaker":  "Louie",
+        "time":  "08:54",
+        "html":  "Yeah, here we go."
+    },
+    {
+        "id":  "turn-23",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "09:02",
+        "html":  "On tops."
+    },
+    {
+        "id":  "turn-24",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 3",
+        "time":  "09:04",
+        "html":  "You gave Miss Wong, Alice Wong, unsupervised access to your phone..."
+    },
+    {
+        "id":  "turn-25",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "09:10",
+        "html":  "Access. Access to your home."
+    },
+    {
+        "id":  "turn-26",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 3",
+        "time":  "09:11",
+        "html":  "And to your computer, didn\u0027t you?"
+    },
+    {
+        "id":  "turn-27",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "09:14",
+        "html":  "I did not, sir. However, I needed to be more careful. It is the exact... It is the reason why..."
+    },
+    {
+        "id":  "turn-28",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 3",
+        "time":  "09:23",
+        "html":  "What was the first clue? Charlock?"
+    },
+    {
+        "id":  "turn-29",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "09:25",
+        "html":  "What? But what a s say?"
+    }
+];
+    const STUDENT_STRENGTHS = [
+    {
+        "time":  "🕒 04:11",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 04:11.",
+        "quote":  "Hania: \"I don\u0027t know what happened, but you left the meeting.\""
+    },
+    {
+        "time":  "🕒 08:16",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 08:16.",
+        "quote":  "Hania: \"No, I can hear it again. I hate wireless headphones for this kind of thing, that\u0027s why... Because it never works.\""
+    },
+    {
+        "time":  "🕒 08:33",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 08:33.",
+        "quote":  "Hania: \"[Laughter] Now I can hear myself even more than before... Just in case your microphone is offering...\""
+    }
+];
+    const GENTLE_POLISHES = [
+    {
+        "topic":  "Natural Connectors",
+        "said":  "Linking ideas quickly in conversation",
+        "natural":  "Use \u0027actually\u0027, \u0027honestly\u0027, and \u0027fair enough\u0027 to buy thinking time.",
+        "why":  "Natural discourse markers keep speech smooth without rushing."
+    },
+    {
+        "topic":  "Phrasal Verbs in Speech",
+        "said":  "Formal single-word verbs",
+        "natural":  "Mix in \u0027figure out\u0027, \u0027sort out\u0027, and \u0027catch up\u0027.",
+        "why":  "Native speakers rely heavily on phrasal verbs in everyday conversation."
+    }
+];
+    const ASR_FIXES = {
+    "time":  "00:00",
+    "speaker":  "Note-taker",
+    "wrong":  "Preply",
+    "right":  "Preply",
+    "note":  "Automated speech-to-text transcript synced from Krisp AI."
+};
+    const CULTURAL_PLACES = {
+    "meta":  "12-06-2026",
+    "badge":  "Lesson Overview",
+    "title":  "Full Session Transcript \u0026 Vocabulary",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 29 speaking turns and 4 highlighted B2–C2 vocabulary items.",
+    "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
+    "tags":  [
+                 "transcript",
+                 "vocabulary",
+                 "fluency"
+             ]
+};
+    const QUIZ_QUESTIONS = [
+    {
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
+        "options":  [
+                        "absolutely",
+                        "actually",
+                        "understand"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
+    },
+    {
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
+        "options":  [
+                        "actually",
+                        "understand",
+                        "recommend"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
+    },
+    {
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"To grasp the meaning, reason, or feeling of something.\"?",
+        "options":  [
+                        "understand",
+                        "recommend",
+                        "resilience"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027understand\u0027 (B2) — To grasp the meaning, reason, or feeling of something."
+    },
+    {
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"To suggest something as good, useful, or suitable.\"?",
+        "options":  [
+                        "recommend",
+                        "perspective",
+                        "resilience"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027recommend\u0027 (B2) — To suggest something as good, useful, or suitable."
+    }
+];
+    const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
+
+    // CORE APPLICATION ENGINE
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Items`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🎙️ ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+      initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      // 1. Natural Strengths
+      const strengthsContainer = document.getElementById('student-strengths-grid');
+      if (strengthsContainer && Array.isArray(STUDENT_STRENGTHS)) {
+        strengthsContainer.innerHTML = STUDENT_STRENGTHS.map(s => {
+          const time = s.time || '⭐ Observed Today';
+          const phrase = s.phrase || s.title || '';
+          const note = s.note || s.desc || s.quote || '';
+          return `
+            <div class="p-4 rounded-2xl bg-white/95 border border-sage-200/90 shadow-sm space-y-1.5 transition hover:border-sage-400">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-sage-700 font-semibold">${time}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-medium">Natural Reflex</span>
+              </div>
+              <div class="font-bold text-slatewarm-900 text-sm leading-snug">${phrase}</div>
+              <p class="text-stone-600 text-xs leading-relaxed">${note}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Gentle Phrasing Polishes
+      const polishesContainer = document.getElementById('gentle-polishes-grid');
+      if (polishesContainer && Array.isArray(GENTLE_POLISHES)) {
+        polishesContainer.innerHTML = GENTLE_POLISHES.map(p => {
+          const topic = p.topic || 'Phrasing Polish';
+          const time = p.time || '';
+          const said = p.said || p.spoken || '';
+          const natural = p.natural || p.polished || '';
+          const why = p.why || p.note || '';
+          const safeAudio = (natural || '').replace(/'/g, "\\'");
+          return `
+            <div class="sanctuary-subcard rounded-2xl p-5 space-y-3 border-l-4 border-l-sage-500 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-sage-800 font-serif text-sm">${topic}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600 border border-parchment-200">🕒 ${time}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600 space-y-1">
+                <div class="font-semibold text-autumn-800 uppercase text-[10px] tracking-wider">In the moment:</div>
+                <div class="italic text-stone-700 font-medium">"${said}"</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-sage-800 uppercase text-[10px] tracking-wider">Natural Polish:</div>
+                  <strong class="text-slatewarm-900 text-sm font-serif">"${natural}"</strong>
+                </div>
+                ${natural ? `<button onclick="speakWord('${safeAudio}')" class="p-2 rounded-xl bg-white text-sage-700 hover:bg-sage-100 border border-sage-200 transition shadow-xs" title="Listen">🔊</button>` : ''}
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed pt-0.5">${why}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. ASR Speech-to-Text Corrections
+      const fixesContainer = document.getElementById('asr-fixes-grid');
+      if (fixesContainer && Array.isArray(ASR_FIXES)) {
+        fixesContainer.innerHTML = ASR_FIXES.map(f => `
+          <div class="sanctuary-subcard rounded-2xl p-4 sm:p-5 space-y-2.5 border-t-4 border-t-autumn-400 shadow-sm hover:border-autumn-500 transition">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-semibold text-autumn-700 px-2 py-0.5 rounded-md bg-autumn-50 border border-autumn-200">${f.speaker}</span>
+              <span class="text-stone-500">🕒 ${f.time}</span>
+            </div>
+            <div class="p-2 rounded-lg bg-parchment-50 border border-parchment-200 text-xs text-stone-500 line-through">
+              Note-taker wrote: "${f.wrong}"
+            </div>
+            <div class="text-sm font-serif font-bold text-sage-800 flex items-center gap-1.5">
+              <span>✨ Said: "${f.right}"</span>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+          </div>
+        `).join('');
+      }
+
+      // 4. Masterclass Topics & Strategy
+      const placesContainer = document.getElementById('cultural-places-grid');
+      if (placesContainer && Array.isArray(CULTURAL_PLACES)) {
+        placesContainer.innerHTML = CULTURAL_PLACES.map(c => `
+          <div class="sanctuary-subcard rounded-2xl p-6 sm:p-7 space-y-4 border-l-4 border-l-autumn-500 shadow-sm hover:border-autumn-600 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono text-autumn-700 font-semibold px-2.5 py-0.5 rounded-full bg-autumn-50 border border-autumn-200">${c.meta}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium border border-autumn-200">${c.badge}</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[1.65rem] font-bold text-slatewarm-900 leading-snug">${c.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200 text-xs sm:text-sm italic text-stone-700 leading-relaxed border-l-2 border-l-autumn-400">
+              ${c.quote}
+            </div>
+            ${c.tags && c.tags.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${c.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-mono border border-sage-200">#${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain || q.exp || ''}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas.getContext('2d');
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      document.getElementById('leaves-label').textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeaderAndHero();
+      renderTranscript();
+      renderVocabGrid();
+      renderFixesAndPlaces();
+      renderFlashcard();
+      renderQuiz();
+      if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey);
+      rebuildLeaves();
+      animateLeaves();
+      lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
