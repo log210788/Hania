@@ -540,26 +540,86 @@
     const LESSON_CONFIG = {
       studentName: "Hania",
       lessonNumber: "Latest Lesson",
-      lessonDate: "December 6, 2026",
-      lessonSubtitle: "Krisp AI Synced Transcript • 29 Turns • 4 Key Vocabulary Items",
+      lessonDate: "December 13, 2026",
+      lessonSubtitle: "Krisp AI Synced Transcript • 74 Turns • 15 Key Vocabulary Items",
       l1FlagAndLabel: "🌍 Context Note:",
       heroHeadingHtml: `Welcome, Hania — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
-      heroIntroText: "Here is your tidy transcript from December 6, 2026 with exact timestamps and 4 flagged B2–C2 vocabulary items ready for review.",
-      defaultSpotlightKey: "absolutely"
+      heroIntroText: "Here is your tidy transcript from December 13, 2026 with exact timestamps and 15 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "specifically"
     };
 
     const VOCAB_DB = {
-    "absolutely":  {
-                       "word":  "absolutely",
-                       "ipa":  "/ˌæb.səˈluːt.li/",
+    "specifically":  {
+                         "word":  "specifically",
+                         "ipa":  "/spəˈsɪf.ɪ.kəl.i/",
+                         "pos":  "adverb",
+                         "level":  "B2",
+                         "cat":  "abstract",
+                         "def":  "In a clear, exact, and detailed way.",
+                         "quote":  "Speaker 1 (21:47): \"Okay. You\u0027ll be okay. Yeah, I will find a way. Yeah. So yeah, that is so cool. Like, I\u0027m so excited. That\u0027s all I can think about. But right...\"",
+                         "es":  "specifically",
+                         "turnId":  "turn-57",
+                         "time":  "21:47"
+                     },
+    "obviously":  {
+                      "word":  "obviously",
+                      "ipa":  "/ˈɒb.vi.əs.li/",
+                      "pos":  "adverb",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "In a way that is easy to see or understand.",
+                      "quote":  "Speaker 1 (12:45): \"Very, very safe. Right, yeah, yeah, I know, I realize it. And obviously, I mean, things can happen anywhere, but like, girl, it\u0027s not, I don...\"",
+                      "es":  "obviously",
+                      "turnId":  "turn-21",
+                      "time":  "12:45"
+                  },
+    "honestly":  {
+                     "word":  "honestly",
+                     "ipa":  "/ˈɒn.ɪst.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "emotions",
+                     "def":  "Used to emphasize that you are speaking sincerely and truthfully.",
+                     "quote":  "Speaker 1 (05:11): \"Yeah, but you know what the issue is actually, because like I was the first one to get all of my documents ready and the flights from the wh...\"",
+                     "es":  "honestly",
+                     "turnId":  "turn-9",
+                     "time":  "05:11"
+                 },
+    "completely":  {
+                       "word":  "completely",
+                       "ipa":  "/kəmˈpliːt.li/",
                        "pos":  "adverb",
                        "level":  "B2",
-                       "cat":  "emotions",
-                       "def":  "Completely and without any doubt.",
-                       "quote":  "Louie (00:00): \"Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. H...\"",
-                       "es":  "absolutely",
-                       "turnId":  "turn-14",
-                       "time":  "00:00"
+                       "cat":  "abstract",
+                       "def":  "Totally; in every way.",
+                       "quote":  "Speaker 1 (06:31): \"She was like, oh, I mean, hopefully that\u0027s the right, you know, meaning, but kind of a loser, right? That\u0027s what it is. I mean, basically, s...\"",
+                       "es":  "completely",
+                       "turnId":  "turn-11",
+                       "time":  "06:31"
+                   },
+    "especially":  {
+                       "word":  "especially",
+                       "ipa":  "/ɪˈspeʃ.əl.i/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Particularly; above all others.",
+                       "quote":  "Speaker 1 (13:11): \"Turin? I think maybe in Italian it was Turin. That\u0027s in Italian. In English it\u0027s Turin, yeah. And like at night I walked there at night. I w...\"",
+                       "es":  "especially",
+                       "turnId":  "turn-23",
+                       "time":  "13:11"
+                   },
+    "definitely":  {
+                       "word":  "definitely",
+                       "ipa":  "/ˈdef.ɪ.nət.li/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Without any doubt; certainly.",
+                       "quote":  "Speaker 1 (08:45): \"She\u0027s got no guts. Yeah, yeah, yeah, basically, definitely. So she started, you know, talking about, like, going abroad and so on. And she s...\"",
+                       "es":  "definitely",
+                       "turnId":  "turn-13",
+                       "time":  "08:45"
                    },
     "actually":  {
                      "word":  "actually",
@@ -568,11 +628,59 @@
                      "level":  "B2",
                      "cat":  "abstract",
                      "def":  "In fact or really—often used to clarify or gently correct.",
-                     "quote":  "Louie (00:00): \"Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. H...\"",
+                     "quote":  "Speaker 1 (00:00): \"See, there was like a pop-up, oh, the price increased by 6,000 zloty, so like, over a thousand quid, and now they cost like 2,000 quid overa...\"",
                      "es":  "actually",
-                     "turnId":  "turn-14",
+                     "turnId":  "turn-1",
                      "time":  "00:00"
                  },
+    "comfortable":  {
+                        "word":  "comfortable",
+                        "ipa":  "/ˈkʌm.fə.tə.bəl/",
+                        "pos":  "adjective",
+                        "level":  "B2",
+                        "cat":  "emotions",
+                        "def":  "Feeling relaxed, at ease, and free from stress.",
+                        "quote":  "Speaker 1 (08:45): \"She\u0027s got no guts. Yeah, yeah, yeah, basically, definitely. So she started, you know, talking about, like, going abroad and so on. And she s...\"",
+                        "es":  "comfortable",
+                        "turnId":  "turn-13",
+                        "time":  "08:45"
+                    },
+    "experience":  {
+                       "word":  "experience",
+                       "ipa":  "/ɪkˈspɪə.ri.əns/",
+                       "pos":  "noun",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Knowledge or skill gained from doing something over time.",
+                       "quote":  "Speaker 1 (06:31): \"She was like, oh, I mean, hopefully that\u0027s the right, you know, meaning, but kind of a loser, right? That\u0027s what it is. I mean, basically, s...\"",
+                       "es":  "experience",
+                       "turnId":  "turn-11",
+                       "time":  "06:31"
+                   },
+    "opportunity":  {
+                        "word":  "opportunity",
+                        "ipa":  "/ˌɒp.əˈtjuː.nə.ti/",
+                        "pos":  "noun",
+                        "level":  "B2",
+                        "cat":  "abstract",
+                        "def":  "A favorable time or chance to do something.",
+                        "quote":  "Speaker 1 (24:07): \"I\u0027m moving to China. Probably. Yeah. Yeah. Definitely. I mean, like, yeah, I will see, but it feels, I mean, you know, I\u0027ve been wanting to ...\"",
+                        "es":  "opportunity",
+                        "turnId":  "turn-65",
+                        "time":  "24:07"
+                    },
+    "environment":  {
+                        "word":  "environment",
+                        "ipa":  "/ɪnˈvaɪ.rən.mənt/",
+                        "pos":  "noun",
+                        "level":  "B2",
+                        "cat":  "travel",
+                        "def":  "The surroundings or conditions in which a person lives or works.",
+                        "quote":  "Speaker 1 (06:31): \"She was like, oh, I mean, hopefully that\u0027s the right, you know, meaning, but kind of a loser, right? That\u0027s what it is. I mean, basically, s...\"",
+                        "es":  "environment",
+                        "turnId":  "turn-11",
+                        "time":  "06:31"
+                    },
     "understand":  {
                        "word":  "understand",
                        "ipa":  "/ˌʌn.dəˈstænd/",
@@ -580,276 +688,666 @@
                        "level":  "B2",
                        "cat":  "abstract",
                        "def":  "To grasp the meaning, reason, or feeling of something.",
-                       "quote":  "Louie (00:00): \"Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, le...\"",
+                       "quote":  "Speaker 1 (08:45): \"She\u0027s got no guts. Yeah, yeah, yeah, basically, definitely. So she started, you know, talking about, like, going abroad and so on. And she s...\"",
                        "es":  "understand",
-                       "turnId":  "turn-1",
-                       "time":  "00:00"
+                       "turnId":  "turn-13",
+                       "time":  "08:45"
                    },
-    "recommend":  {
-                      "word":  "recommend",
-                      "ipa":  "/ˌrek.əˈmend/",
-                      "pos":  "verb",
-                      "level":  "B2",
-                      "cat":  "abstract",
-                      "def":  "To suggest something as good, useful, or suitable.",
-                      "quote":  "Louie (00:00): \"Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, le...\"",
-                      "es":  "recommend",
-                      "turnId":  "turn-1",
-                      "time":  "00:00"
-                  }
+    "achieve":  {
+                    "word":  "achieve",
+                    "ipa":  "/əˈtʃiːv/",
+                    "pos":  "verb",
+                    "level":  "B2",
+                    "cat":  "abstract",
+                    "def":  "To succeed in reaching a goal through effort.",
+                    "quote":  "Speaker 1 (13:11): \"Turin? I think maybe in Italian it was Turin. That\u0027s in Italian. In English it\u0027s Turin, yeah. And like at night I walked there at night. I w...\"",
+                    "es":  "achieve",
+                    "turnId":  "turn-23",
+                    "time":  "13:11"
+                },
+    "fair-enough":  {
+                        "word":  "fair enough",
+                        "ipa":  "/feər ɪˈnʌf/",
+                        "pos":  "idiom",
+                        "level":  "B2",
+                        "cat":  "idioms",
+                        "def":  "Used to accept someone\u0027s point or explanation as reasonable.",
+                        "quote":  "Hania (22:55): \"Fair enough, fair enough. Oh, you can have such a great time.\"",
+                        "es":  "fair enough",
+                        "turnId":  "turn-58",
+                        "time":  "22:55"
+                    },
+    "catch-up":  {
+                     "word":  "catch up",
+                     "ipa":  "/kætʃ ʌp/",
+                     "pos":  "phrasal verb",
+                     "level":  "B2",
+                     "cat":  "idioms",
+                     "def":  "To talk with someone to learn the latest news, or finish overdue work.",
+                     "quote":  "Speaker 1 (21:47): \"Okay. You\u0027ll be okay. Yeah, I will find a way. Yeah. So yeah, that is so cool. Like, I\u0027m so excited. That\u0027s all I can think about. But right...\"",
+                     "es":  "catch up",
+                     "turnId":  "turn-57",
+                     "time":  "21:47"
+                 }
 };
     const TRANSCRIPT_TURNS = [
     {
         "id":  "turn-1",
         "chapterId":  "chap-1",
         "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
-        "speaker":  "Louie",
+        "speaker":  "Speaker 1",
         "time":  "00:00",
-        "html":  "Sorry. Is that better? Yes, how about that? Really? Okay, one second, a second, what about now? What about now? Is it better he. A short, let me turn on, okay, no problem. Okay. How are you doing? An hour to call out. I \u003cspan class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab(\u0027recommend\u0027)\"\u003erecommend\u003c/span\u003e. And I wanted to report about the director. So I start about work where a little. So that\u0027s but it\u0027s different because I know what is the entire of go in high school I never to that and allowed the works and know that they by re there all problem I mean. \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eUnderstand\u003c/span\u003e what you have feel about on your life. But I don\u0027t think that. Like tender based e. But, last year I used to. More and every one to the because I that\u0027s cra. So I was like, I have to, you know, a requested out like the book. But I was like, no, I\u0027m. One, I think. So let co give us like our way device capable including when we have improvement."
+        "html":  "See, there was like a pop-up, oh, the price increased by 6,000 zloty, so like, over a thousand quid, and now they cost like 2,000 quid overall. So I was like, holy shit, my, my, my, my pulse spiked, I could feel it, I was like, mom, it\u0027s not like so much more expensive, so then I immediately, you know, started looking for other tickets, and I found a good deal for a similar price, a bit different, but it\u0027s cool because like on my way back, I have a layover in Beijing for like 20 hours, so I can also visit that, so \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e overall it\u0027s even better, it\u0027s a bit more expensive than it was yesterday, but yesterday, but it\u0027s fine, at least, you know, it\u0027s not like 2,000 quid, it\u0027s fine, like at that point I didn\u0027t care. And I immediately texted my friend that, okay, I bought them. And she was like, oh, you bought the tickets with me. You know, I thought we talked about the fact that we would call each other and like buy them together. I was like, girl, they\u0027re being sold out. Like there is no time for that. Go buy your tickets right now. And you know what? She wanted to buy the tickets the same, the same tickets that I bought. They were sold out. Like 20 minutes later and now she has to buy tickets that will probably be so much more expensive and maybe she will \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e be able to you know get their like in the morning and so on but it will be like so much more expensive and i\u0027m curious whether she got them oh oh she answered She just, she\u0027s just answered. I asked her like whether she managed to get the ticket and she said she didn\u0027t because she wanted to buy the ones on the fourth and she couldn\u0027t buy and she can\u0027t buy them. Like she, she said that like it keeps throwing the you know, throwing her out of the page. So now she can\u0027t buy them. And I was like, let\u0027s buy it in the morning. She was like, no, my dad will buy it in the evening. Now it\u0027s the evening and now she can\u0027t buy it. Carol, it\u0027s China. We\u0027re not going to Warsaw. And she thought I would wait."
     },
     {
         "id":  "turn-2",
         "chapterId":  "",
         "chapterTitle":  "",
         "speaker":  "Hania",
-        "time":  "04:11",
-        "html":  "I don\u0027t know what happened, but you left the meeting."
+        "time":  "01:58",
+        "html":  "For her. Yeah, yeah, yeah. You made the right decision."
     },
     {
         "id":  "turn-3",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:13",
-        "html":  "That\u0027s super weird. One second, sorry..."
+        "speaker":  "Speaker 1",
+        "time":  "02:02",
+        "html":  "Here. Yeah, I mean, like, come on. Like, she might be also the thing she told me, you know, like at the beginning of this whole thing was that she, you know, she was concerned that she will, she would be like the only one with a separate ticket and for example, she would get stuck at the airport, you know, during a layover. And I was like, how is that even possible? Like, do you know how difficult it is to get stuck at the airport? Like airport are made mostly. Okay, there are some bad ones, but are mostly made to be idiot proof. True. True. To an extent, but, you know, unless your layover is freaking 30 minutes, you will find a way. It\u0027s fine. So now we can\u0027t get."
     },
     {
         "id":  "turn-4",
         "chapterId":  "",
         "chapterTitle":  "",
         "speaker":  "Hania",
-        "time":  "04:16",
-        "html":  "Maybe you clicked something."
+        "time":  "02:49",
+        "html":  "Them. I\u0027ve had some pretty I\u0027ve missed how many layers of have I missed I missed maybe, I don\u0027t know, one or two. I missed from Vietnam to Japan, had a layer in South Korea. The flight was late one hour and I missed the layover. I had to buy a new ticket. And then I also had, I missed another flight. Where was the other one? The other, oh no, I didn\u0027t miss it. I nearly missed it. I had a five hour layover in New York. And I just got the plane. Five hours. It took me five hours to go, three hours to go for immigration."
     },
     {
         "id":  "turn-5",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:20",
-        "html":  "Hello."
+        "speaker":  "Speaker 1",
+        "time":  "03:40",
+        "html":  "Okay, okay, yeah. So, but, you know, it\u0027s not that easy. I mean, my layover in Beijing, you know, on my way there, it\u0027s not that long. So I am a bit concerned, but, you know, worst case scenario, I\u0027ll just buy a ticket to Zhuhai or something like Yeah. I will find a."
     },
     {
         "id":  "turn-6",
         "chapterId":  "",
         "chapterTitle":  "",
         "speaker":  "Hania",
-        "time":  "04:20",
-        "html":  "Yes. I can."
+        "time":  "03:59",
+        "html":  "Way, but... I think some... Yeah, you\u0027re right. Some countries are really, like, the Middle East is the best. The Middle East, you don\u0027t need to go for immigration at all. You just... They keep... They planned it well, so you don\u0027t even have to walk out. You\u0027re in transit still. But in America, they require you to have a transit visa. Right? So you have to go and process the transit visa. Which is really annoying. That\u0027s why you have to wait three hours. And, um, it\u0027s insane. It\u0027s so."
     },
     {
         "id":  "turn-7",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:22",
-        "html":  "Wow, that is super strange. You probably can hear"
+        "speaker":  "Speaker 1",
+        "time":  "04:32",
+        "html":  "Busy. Yes, crazy. But yeah, so I\u0027m a bit concerned about the flight there. But again, like, technically, they will, you know, return the money should something happen. I mean, I know that it\u0027s easy to say, but usually, With some airlines, it\u0027s quite difficult to get it back. I did get some like insurance that is supposedly fine. So, I mean, it was cheap, so that\u0027s why I got it. But like, I\u0027m hopeful it will be fine. Like if it\u0027s not, then okay, I will find my way there. I will survive. But yeah, she can\u0027t get it. That\u0027s crazy."
     },
     {
         "id":  "turn-8",
-        "chapterId":  "chap-2",
-        "chapterTitle":  "Chapter II • Core Discussion (04:25)",
-        "speaker":  "Speaker 3",
-        "time":  "04:25",
-        "html":  "Yes."
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "05:08",
+        "html":  "Wow. She might not be going."
     },
     {
         "id":  "turn-9",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:25",
-        "html":  "Yourself now. One second. Sorry. On..."
+        "speaker":  "Speaker 1",
+        "time":  "05:11",
+        "html":  "Yeah, but you know what the issue is actually, because like I was the first one to get all of my documents ready and the flights from the whole group of people going to Johani. They don\u0027t have their flights, they don\u0027t have their visa, some of them don\u0027t even have the admission letter yet as far as I know. So I have no idea, you know, how they are going to make it. I\u0027m pretty sure they will make it mostly, mostly. Mostly. Mostly. But like, \u003cspan class=\"vocab-mark\" data-vkey=\"honestly\" onclick=\"inspectVocab(\u0027honestly\u0027)\"\u003ehonestly\u003c/span\u003e, hurry up, like lock in babes. There is no time to wait. And so, yeah, it is funny, but I\u0027m kind of sorry for her, but then, you know, she\u0027s 23 and it\u0027s the first time she\u0027ll be, she\u0027ll be going abroad probably, she\u0027ll probably be going abroad like alone or with her friends. I was like, how is it even possible? I mean, okay, maybe some people, you know, like to travel with their families more so than, you know, with friends or alone. But I\u0027ve been like to many trips alone or with friends, so."
     },
     {
         "id":  "turn-10",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "04:48",
-        "html":  "That\u0027s one of the..."
+        "speaker":  "Hania",
+        "time":  "06:12",
+        "html":  "I don\u0027t know. So is she wimpy? Actually, I mean, she seems more innocent, not innocent, less worldly. But what makes her wimpy?"
     },
     {
         "id":  "turn-11",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:49",
-        "html":  "What is."
+        "speaker":  "Speaker 1",
+        "time":  "06:31",
+        "html":  "She was like, oh, I mean, hopefully that\u0027s the right, you know, meaning, but kind of a loser, right? That\u0027s what it is. I mean, basically, she\u0027s doing her master\u0027s at the same university as I am. And so she\u0027s in her fifth year overall of studying because like engineering degrees are three and a half years. And then if you go immediately to your master\u0027s, it\u0027s one and a half. So overall five years to get your master\u0027s and your bachelor\u0027s. And, you know, I started talking with her. So first of all, like she has no idea what she wants to do, which overall is \u003cspan class=\"vocab-mark\" data-vkey=\"completely\" onclick=\"inspectVocab(\u0027completely\u0027)\"\u003ecompletely\u003c/span\u003e fine, \u003cspan class=\"vocab-mark\" data-vkey=\"completely\" onclick=\"inspectVocab(\u0027completely\u0027)\"\u003ecompletely\u003c/span\u003e fine. I\u0027m not talking about that. But, you know, she\u0027s about to finish her master\u0027s. And I was like, in bio, like informatics, computer science, by computer science, and so on. And I was like, okay. Great. What are you going to do afterwards? And she was like, maybe I will do a PhD. I was like, okay, great. Like, have you looked into funding? Have you looked, you know, into deadlines if you want to do it next year? No, I have time. So that\u0027s how she treats everything, you know. Or maybe I\u0027ll go like straight into the industry. I was like, okay, do you have like any internships? Well, I have one internship in this random, you know, company, you know, who does something that does something with, I don\u0027t know, like the \u003cspan class=\"vocab-mark\" data-vkey=\"environment\" onclick=\"inspectVocab(\u0027environment\u0027)\"\u003eenvironment\u003c/span\u003e, like throughout the five years, she only has that. Okay, interesting. But like, you know, what do you want to do? What are you interested in? I mean, she has no idea, you know, what like she has no \u003cspan class=\"vocab-mark\" data-vkey=\"experience\" onclick=\"inspectVocab(\u0027experience\u0027)\"\u003eexperience\u003c/span\u003e, basically, no internships, no projects of her own. And she thinks, I think it\u0027s going to be that easy to just apply and get a job in like clinical studies and so on. Like, keep in mind, this is Poland. It\u0027s not going to happen. Like, in Poland, there are very few jobs of this kind. There are very few, you know, facilities. Like, if she... I told her that she should go abroad, like, if she\u0027s interested in that. And then, oh, that\u0027s what makes her wimpy. Okay, no, actually, no. Not that, really. The fact that, I mean, she\u0027s not very well-traveled. That\u0027s more it. But, you know, to me, it\u0027s all the same, basically. Do you."
     },
     {
         "id":  "turn-12",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "04:49",
-        "html":  "One of the most important things, by the way, is manufacturing."
+        "speaker":  "Hania",
+        "time":  "08:42",
+        "html":  "Want to say something? She\u0027s got no guts."
     },
     {
         "id":  "turn-13",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:56",
-        "html":  "Do... One second. Sorry."
+        "speaker":  "Speaker 1",
+        "time":  "08:45",
+        "html":  "She\u0027s got no guts. Yeah, yeah, yeah, basically, \u003cspan class=\"vocab-mark\" data-vkey=\"definitely\" onclick=\"inspectVocab(\u0027definitely\u0027)\"\u003edefinitely\u003c/span\u003e. So she started, you know, talking about, like, going abroad and so on. And she said, well, these countries are nice, but, you know, it\u0027s not as safe as in Poland and so on. Because there is this, like, flawed art. I mean, I don\u0027t really, okay, because she was, you know, scared. Oh, gosh, there are, like, so many, like, things now I want to say. I don\u0027t even know where to start. Because, okay, first of all, her parents almost didn\u0027t let her go. She\u0027s 23. She was like, she told me her parents don\u0027t want her to go. I was like, you\u0027re 23. Like, I just informed my parents that I\u0027m going and, like, do with it what you will. Basically. But, you know, so that was the first thing. And she was like, well, my parents would be more \u003cspan class=\"vocab-mark\" data-vkey=\"comfortable\" onclick=\"inspectVocab(\u0027comfortable\u0027)\"\u003ecomfortable\u003c/span\u003e if I were, you know, in Hong Kong, for example, with friends. I was like, okay, girl, no one is responsible for you. Like, your parents might be \u003cspan class=\"vocab-mark\" data-vkey=\"comfortable\" onclick=\"inspectVocab(\u0027comfortable\u0027)\"\u003ecomfortable\u003c/span\u003e with it. And I\u0027m, you know, I will be glad to, you know, go out with you, but I will not be joined at the hip. I hate this kind of thing. And so that was one thing. So, you know, her parents are like, I think she was raised to be too cautious because I remember, you know, being, like, cautious and about your safety. But there\u0027s some, you know, there is such a thing as being too, like, scared. And she is far too scared. Like, she started talking about those countries and, you know, what happens there. And I was like, okay, I get it. Like, definitely Poland in many aspects is safer. But if that\u0027s all, you know, all she will think about, then she will never, like, basically do anything. I mean, that\u0027s the basically how it works. She started, you know, talking about, you know, those other races, in other countries, and like, you know, I mean, I \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eunderstand\u003c/span\u003e some correlation, but the way she said it, she used like such an ugly slur for, um, Middle Eastern people, there is like, I actually got to know it like a year ago, two years ago, that there is even such a thing, I\u0027ve never used it, and people like throw it, you know, throw it around, and I was like, okay, I won\u0027t even like dignify that with an answer, because it\u0027s disgusting, and I was like, okay, girl, like, calm down."
     },
     {
         "id":  "turn-14",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "00:00",
-        "html":  "Okay. Once you can hear yourself now. Okay, are you sure you care what\u0027s going on? Okay, one second, I\u0027m going to turn on noise canceling. Here we go. Can you hear it better now? Strange. Very strange. I think I didn\u0027t touch anything, but my headphones disconnected somehow. I\u0027m just getting AI to run a check on my computer because I\u0027ve been doing something naughty this week. Not naughty, but I\u0027ve been doing remote access to your computer. Well, I\u0027ve been playing with that. Something really boring. But basically, when I remote access into my computer, I get a different display, and it\u0027s like I have two computers at the same time. I\u0027m not saying this is the cause, but when I can have my computer in front of me and I can have it on the phone, and it\u0027s running two different computers with the same computer, because normally it would mimic, right? It would mimic what\u0027s on the two screens, two mice, one mouse. GenAI. But now there are two mice and two different viewpoints for my one computer. So it\u0027s like having two computers in one. The idea is that when I\u0027m away, I can have a Google TV interface, but it\u0027s \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e the computer. Then, yeah, sorry, it\u0027s just checking out. I don\u0027t think that\u0027s what it is. I think it\u0027s... I don\u0027t know. Yours is XM5. I think yours is XM4. Yeah, you\u0027re \u003cspan class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab(\u0027absolutely\u0027)\"\u003eabsolutely\u003c/span\u003e right. Now I know what the problem is. Why I\u0027ve had this problem. It was until you just said... Now you get a black wire, an auxiliary cable with your XM5s, right? I always used them plugged in all the time, and then I left them at university, and I forgot to order another cable because... Thank you for reminding me. Thank you very much. That\u0027s... I always had them plugged in before, but now I don\u0027t. Yes, that\u0027s right. Why am I having this problem? Yeah, I\u0027m sorry. You were saying about the gossip and choosing someone. Yeah, but that... Yeah, it\u0027s like that. Yeah, it depends on what it is, but mostly... [Laughter]. [Laughter]. And we act outside that too. So, I knew that they came to 5, but I... I know how annoying it is. Yeah, me too. Does it sound echoey now? Can you speak one more time? I see the problem, I think what it is... How about now? Hello..."
+        "speaker":  "Hania",
+        "time":  "10:59",
+        "html":  "I mean, She really talks like that."
     },
     {
         "id":  "turn-15",
-        "chapterId":  "chap-3",
-        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (07:41)",
-        "speaker":  "Hania",
-        "time":  "07:41",
-        "html":  "Let\u0027s see. I can hear myself."
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:02",
+        "html":  "Yeah, I mean, she used, like, I mean, I mean, she\u0027s from a village, rather, and those people are even more racist and xenophobic than anyone else, but, you know, it still surprises me that people use, like, racial slurs, and they do. And it takes me, you know, by surprise every time. So I decided, like, okay, we are definitely not going to be friends because I hate this kind of thing. I hate this, like, you know, very limited thinking about immigration and everything. I mean, I get some of it, but like, do they even realize that there is going to be immigration to Poland? People will be coming to Poland, so it\u0027s not going to be this, you know, single racial heaven for eternity. Like, I\u0027m not sure that, you know, realize any of that. But yeah, so. That\u0027s basically it. Wow. So it was."
     },
     {
         "id":  "turn-16",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "07:45",
-        "html":  "What is going on? This is crazy. I don\u0027t... I\u0027ve been clicking anything, but I see the issue. It\u0027s probably here. Open volume mix. So... My computer says that everything is going through my headphones, but it\u0027s coming out of the monitor, which is really strange. Can you..."
+        "speaker":  "Hania",
+        "time":  "11:54",
+        "html":  "Like, I wonder how she\u0027ll find it. I wonder how both of you will find it, to be honest, but I wonder how she\u0027ll find it in China, if she goes. Because China, they\u0027re quite racist. I mean, yeah. Yeah, I think."
     },
     {
         "id":  "turn-17",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Hania",
-        "time":  "08:16",
-        "html":  "No, I can hear it again. I hate wireless headphones for this kind of thing, that\u0027s why... Because it never works."
+        "speaker":  "Speaker 1",
+        "time":  "12:15",
+        "html":  "They are. Curious also, there\u0027s racism and curiosity both, I think."
     },
     {
         "id":  "turn-18",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "08:25",
-        "html":  "Here we go."
+        "speaker":  "Hania",
+        "time":  "12:19",
+        "html":  "Yeah, yeah. I think they, they prioritize They put people into a hierarchy, right? So, they really don\u0027t like Japanese people."
     },
     {
         "id":  "turn-19",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Hania",
-        "time":  "08:31",
-        "html":  "TED, I can hear myself."
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (12:36)",
+        "speaker":  "Speaker 1",
+        "time":  "12:36",
+        "html":  "Yeah."
     },
     {
         "id":  "turn-20",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "08:33",
-        "html":  "How has this anything even happening?"
+        "speaker":  "Hania",
+        "time":  "12:37",
+        "html":  "Yeah. I haven\u0027t seen them, but anyway, but China is very safe though. It\u0027s very."
     },
     {
         "id":  "turn-21",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Hania",
-        "time":  "08:33",
-        "html":  "[Laughter] Now I can hear myself even more than before... Just in case your microphone is offering..."
+        "speaker":  "Speaker 1",
+        "time":  "12:45",
+        "html":  "Very, very safe. Right, yeah, yeah, I know, I realize it. And \u003cspan class=\"vocab-mark\" data-vkey=\"obviously\" onclick=\"inspectVocab(\u0027obviously\u0027)\"\u003eobviously\u003c/span\u003e, I mean, things can happen anywhere, but like, girl, it\u0027s not, I don\u0027t know, it\u0027s not Kabul in Afghanistan. Like, calm down, you\u0027ll be fine. I mean, you know, I\u0027ve walked in there like most dangerous alleys of Turin, Torino, Torino, Turin, Torino, I think in English."
     },
     {
         "id":  "turn-22",
-        "chapterId":  "chap-4",
-        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (08:54)",
-        "speaker":  "Louie",
-        "time":  "08:54",
-        "html":  "Yeah, here we go."
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "13:09",
+        "html":  "Torino."
     },
     {
         "id":  "turn-23",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Hania",
-        "time":  "09:02",
-        "html":  "On tops."
+        "speaker":  "Speaker 1",
+        "time":  "13:11",
+        "html":  "Turin? I think maybe in Italian it was Turin. That\u0027s in Italian. In English it\u0027s Turin, yeah. And like at night I walked there at night. I was fine, like just in case, you know, run. I mean, it was not the safest choice, but okay, I actually did not have a choice. That\u0027s a long story, but I was like, you know, You can\u0027t be overly scared of everything because you will never get to experience anything. It\u0027s as simple as that. So, yeah. And, you know, because she wanted to ask to go as a group. And the issue is that, you know, it never works out. \u003cspan class=\"vocab-mark\" data-vkey=\"especially\" onclick=\"inspectVocab(\u0027especially\u0027)\"\u003eEspecially\u003c/span\u003e if people don\u0027t know each other, \u003cspan class=\"vocab-mark\" data-vkey=\"especially\" onclick=\"inspectVocab(\u0027especially\u0027)\"\u003eespecially\u003c/span\u003e if people inside of the group know each other. I mean, if there are pairs, obviously those people will want to go with each other and only like how easy is it to coordinate a hotel stay between like five, six, ten people like that, that\u0027s, that\u0027s not even, that\u0027s not feasible simply. I don\u0027t know what she\u0027s going to do, but well, not my issue. But then this week I have to go to Warsaw again to pick up this visa because actually they have my passport. They took our passports and they were like, oh, come back in six days and four days. And we\u0027ll give you the visa. So I have to go to Warsaw again, but I love it. I love Warsaw because it\u0027s the only city in Poland where you feel this energy of actually wanting to do something. Like this is where, you know, hackathons, events, conferences take place and I love it because it\u0027s where you know feel that you can \u003cspan class=\"vocab-mark\" data-vkey=\"achieve\" onclick=\"inspectVocab(\u0027achieve\u0027)\"\u003eachieve\u003c/span\u003e something."
     },
     {
         "id":  "turn-24",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "09:04",
-        "html":  "You gave Miss Wong, Alice Wong, unsupervised access to your phone..."
+        "speaker":  "Hania",
+        "time":  "14:43",
+        "html":  "I love that feeling. I don\u0027t know why I\u0027m asking this, but how much luggage are you taking?"
     },
     {
         "id":  "turn-25",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "09:10",
-        "html":  "Access. Access to your home."
+        "speaker":  "Speaker 1",
+        "time":  "14:49",
+        "html":  "Okay, so basically fortunately included, there is the big one, 23 kilograms. Yeah, there is a big one, there is I can take the backpack, so under my seat and also in the overhead compartment, the one, the smaller suitcase basically. So I can take those, all of those. I mean, I will see if I\u0027m going to take all of those. For 2 weeks, it would be useful. However, I will see, you know, if I can pack into like just the big regular suitcase and my backpack, because it will make the logistics easier. But then at the same time, I want to do some shopping in China. So then maybe the smaller one will be useful, but I will see really, because hopefully, like, I don\u0027t have that many clothes. Hopefully, like, they won\u0027t take so much space, and maybe I will be able to actually, you know, take only one. But that\u0027s very wishful thinking, to be honest. I need a lot of stuff, cosmetics, hair dryer, hair straightener, all of my clothes, also the swimming. It\u0027s honestly packing is a."
     },
     {
         "id":  "turn-26",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "09:11",
-        "html":  "And to your computer, didn\u0027t you?"
+        "speaker":  "Hania",
+        "time":  "15:58",
+        "html":  "Nightmare. You\u0027re going to have a great time shopping. I shopped from China like every day. Oh, I just got you know, the replacements. For these as well. Yeah, they cost like 20 cents."
     },
     {
         "id":  "turn-27",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 4",
-        "time":  "09:14",
-        "html":  "I did not, sir. However, I needed to be more careful. It is the exact... It is the reason why..."
+        "speaker":  "Speaker 1",
+        "time":  "16:15",
+        "html":  "No way. In Poland, that would like cost you. And I think in Europe, it would cost you like 10 quid or more. Something like that. But."
     },
     {
         "id":  "turn-28",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "09:23",
-        "html":  "What was the first clue? Charlock?"
+        "speaker":  "Hania",
+        "time":  "16:24",
+        "html":  "Yeah. Oh, what about the other people? Who do you know the other people well? That are."
     },
     {
         "id":  "turn-29",
         "chapterId":  "",
         "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "09:25",
-        "html":  "What? But what a s say?"
+        "speaker":  "Speaker 1",
+        "time":  "16:31",
+        "html":  "Going? I don\u0027t know anyone. I don\u0027t know anyone at all. I think actually most of them are from, are doing their master\u0027s degrees. So interesting, just a fun fact. But again, like there are far behind. They don\u0027t have, they don\u0027t have their visas, admission letters. And so on. And I am kind of, I mean, I\u0027m not concerned. Don\u0027t get me wrong. Because, like, I don\u0027t much care. But it\u0027s kind of, it\u0027s kind of weird. And also, like, I\u0027m curious, you know, for them. What are, like, Christmas is coming up. What are you going to do? Because, like, I will be fine. Like, in China, I will start, you know, just approaching strangers and the students and asking them, you know, questions and striking up conversations. I can\u0027t wait. I love it."
+    },
+    {
+        "id":  "turn-30",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "17:14",
+        "html":  "Yeah. So you are going to Macau. So you are. Yes. Are you going to go to Kisi? Are you going to go to a casino?"
+    },
+    {
+        "id":  "turn-31",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:25",
+        "html":  "I don\u0027t think so."
+    },
+    {
+        "id":  "turn-32",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "17:27",
+        "html":  "What? You surely have to. Just go do one bet. If you\u0027re."
+    },
+    {
+        "id":  "turn-33",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:32",
+        "html":  "Allowed to. Gambling."
+    },
+    {
+        "id":  "turn-34",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "17:34",
+        "html":  "Oh, gambling. No."
+    },
+    {
+        "id":  "turn-35",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:36",
+        "html":  "No. Yeah. My gosh. Maybe. No, my dad was joking. I will not give my dad\u0027s, you know, was joking that he will not give me any money for gambling."
+    },
+    {
+        "id":  "turn-36",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "17:47",
+        "html":  "Just do, you\u0027ve got to say you put like this gambling capital in the world, you know, just to go and do one game or, you know, like 10 euros or something."
+    },
+    {
+        "id":  "turn-37",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:58",
+        "html":  "Okay, I want to do it, yes. But it\u0027s so cool because we also get the weekends off. So, you know, we are thinking of going to other places as well, since we are in China and we\u0027re already spending, I am spending all of my life savings probably. So that\u0027s fine, it\u0027s fine. It\u0027s what I, you know, make money for. We are going to probably go to the Avatar Mountains. I would love to go there, the Changji, I think. I don\u0027t know how to pronounce it, to be honest. And the Furong town, like the ancient town, they\u0027re very beautiful. I\u0027m not sure about the Avatar Mountains, though. You know what I\u0027m talking about, right?"
+    },
+    {
+        "id":  "turn-38",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (18:31)",
+        "speaker":  "Hania",
+        "time":  "18:31",
+        "html":  "Have you seen them? No."
+    },
+    {
+        "id":  "turn-39",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "18:32",
+        "html":  "No, not at all. Oh, they are very beautiful. So are we typing it? Ah, thank you very much."
+    },
+    {
+        "id":  "turn-40",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "18:39",
+        "html":  "Shall I show you? Yes, please, yeah. Thank you."
+    },
+    {
+        "id":  "turn-41",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "18:49",
+        "html":  "The only issue is that, ah, thank you. Okay. Oh, okay. Yeah, they\u0027re very beautiful. I mean, so that was the inspiration for Avatar. The mountains, the blue avatar, just."
+    },
+    {
+        "id":  "turn-42",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "19:12",
+        "html":  "In case. Yeah, yeah, yeah. Oh, wow."
+    },
+    {
+        "id":  "turn-43",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "19:14",
+        "html":  "Pretty cool, pretty cool. Yeah, so it is. And I really want to go there, but the issue is the weather, because like in... In most months, the visibility is reduced. Like, you know, there\u0027s fog, and maybe I\u0027m not even sure we\u0027ll be able to see anything, but I am willing to risk it. Maybe we\u0027ll go there. I mean, it\u0027s quite far. It\u0027s quite far, so we\u0027ll take the train, and maybe, you know, do a sleep, like, sleep, you know, like there. Get a hotel there. So, yeah, maybe we\u0027ll do that. And, yeah, but we\u0027ll."
+    },
+    {
+        "id":  "turn-44",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "19:51",
+        "html":  "See How are you with food? Are you a good eater? Or are you picky? I\u0027m picky."
+    },
+    {
+        "id":  "turn-45",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:02",
+        "html":  "So I\u0027m, you know, ignoring it for now. I am, I\u0027m just gonna go there and ignore my pickiness. I will just, I will just leave it aside. So, I mean, as long as there is meat, I will definitely eat something. So, like, that\u0027s fine, but I\u0027ll, you know, I\u0027ll figure it out. I\u0027m not sure yet how, because, like, my food palette is quite limited, but I\u0027ll be fine. I\u0027ll."
+    },
+    {
+        "id":  "turn-46",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "20:26",
+        "html":  "Be fine. You\u0027re crazy. I love food. She could probably tell. My next trip to China is on the 23rd of this month. I go to China again on the."
+    },
+    {
+        "id":  "turn-47",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:38",
+        "html":  "23rd. December. Yeah, yeah, 23rd of."
+    },
+    {
+        "id":  "turn-48",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "20:41",
+        "html":  "December. Yeah, yeah, because it\u0027s still Christmas."
+    },
+    {
+        "id":  "turn-49",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:44",
+        "html":  "Here. Yeah, I know, but like the time."
+    },
+    {
+        "id":  "turn-50",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "20:47",
+        "html":  "Okay, yeah. And so, I\u0027m going to go to China and all I\u0027m going to do is eat pork. All different kinds of pork and duck as well. I."
+    },
+    {
+        "id":  "turn-51",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:58",
+        "html":  "Love duck. Yeah, I love."
+    },
+    {
+        "id":  "turn-52",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "21:01",
+        "html":  "Eggs as well. And to try and discover anything new, any new food. But I\u0027m a huge foodie. I\u0027m a, today for dinner I had a big bit of pork in soup with blood sausage, what else is in it? Lots of meat, noodles, and then I had shrimp with pork in rice dumplings."
+    },
+    {
+        "id":  "turn-53",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "21:29",
+        "html":  "Oh, that\u0027s so cool. Yeah, I\u0027d love to be picky eater, but like, I can\u0027t, I mean, the texture of some foods will like kill me, but I will have to, you know, get, get through it in China. And I, it will be fine. I\u0027ll be fine."
+    },
+    {
+        "id":  "turn-54",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "21:43",
+        "html":  "Do you like pork?"
+    },
+    {
+        "id":  "turn-55",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "21:45",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-56",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (21:46)",
+        "speaker":  "Hania",
+        "time":  "21:46",
+        "html":  "You\u0027ll be."
+    },
+    {
+        "id":  "turn-57",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "21:47",
+        "html":  "Okay. You\u0027ll be okay. Yeah, I will find a way. Yeah. So yeah, that is so cool. Like, I\u0027m so excited. That\u0027s all I can think about. But right now there is an issue at the university because, you know, you\u0027d think that since it\u0027s university funded, university led program, I mean, okay, it\u0027s not like \u003cspan class=\"vocab-mark\" data-vkey=\"specifically\" onclick=\"inspectVocab(\u0027specifically\u0027)\"\u003especifically\u003c/span\u003e for our university, but they are participants. You\u0027d think that the, um, logistics of it all and like the organization like is fine but no as it turned out uh i emailed my professor who will be leading this semester project and she was like well you basically have to go to the dean\u0027s office to get this sorted out and you know you have to write a request for a personalized study plan So that\u0027s going to be a lot of, yeah, study plan, not even like, because I don\u0027t know, I could, for example, I mean, because those are most, you know, labs, labs. So like, it\u0027s very difficult to, um, \u003cspan class=\"vocab-mark\" data-vkey=\"catch-up\" onclick=\"inspectVocab(\u0027catch-up\u0027)\"\u003ecatch up\u003c/span\u003e on that. And I\u0027m not sure, I\u0027m not sure how we are going to solve this, but I honestly do not care. I mean, it\u0027s university led, so they will have to find a way."
+    },
+    {
+        "id":  "turn-58",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "22:55",
+        "html":  "\u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003eFair enough\u003c/span\u003e, \u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003efair enough\u003c/span\u003e. Oh, you can have such a great time."
+    },
+    {
+        "id":  "turn-59",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:00",
+        "html":  "That\u0027s really, that\u0027s literally all I can think about."
+    },
+    {
+        "id":  "turn-60",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:05",
+        "html":  "It\u0027s so cheap. It\u0027s unbelievable. It\u0027s cheaper than Vietnam, I feel."
+    },
+    {
+        "id":  "turn-61",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:10",
+        "html":  "It is cheap. Yeah, I mean, for like the whole of it, it is really cheap. I\u0027m glad I don\u0027t really, I don\u0027t have to pay for accommodation, even though accommodation is cheap. I mean, you know, it is expensive for me because I really like to buy cosmetics. So that\u0027s where my money goes. And okay, mostly skills. I mostly invest in skills, but yeah, but that\u0027s."
+    },
+    {
+        "id":  "turn-62",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:31",
+        "html":  "The excuse I can say."
+    },
+    {
+        "id":  "turn-63",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:35",
+        "html":  "Okay, I buy both. Okay, but you know, skincare is an investment because maybe, maybe I\u0027ll become an influencer, so that\u0027s how I explain it to myself, which is not entirely untrue, but right now it is mostly untrue. But yeah, such a cool thing, but then we have to go out for, so again, and then we\u0027ll have the."
+    },
+    {
+        "id":  "turn-64",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:54",
+        "html":  "Visas. I can\u0027t wait for you to see what it\u0027s like. I can\u0027t wait to, I can\u0027t wait for you to realize the react, the true reaction you will get when you\u0027re there. The day are going to go crazy. And then you\u0027ll be like, I\u0027m moving to China."
+    },
+    {
+        "id":  "turn-65",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "24:07",
+        "html":  "I\u0027m moving to China. Probably. Yeah. Yeah. Definitely. I mean, like, yeah, I will see, but it feels, I mean, you know, I\u0027ve been wanting to go to China, like China specifically for years, not Asia overall, not even Japan, Korea, just to China. And now it\u0027s so cool that I get this \u003cspan class=\"vocab-mark\" data-vkey=\"opportunity\" onclick=\"inspectVocab(\u0027opportunity\u0027)\"\u003eopportunity\u003c/span\u003e, especially as you know, it\u0027s technically for also studying and so on, which is cool because like if you present it as that as a scholarship to your to my parents, I get money. And if I were to say, well, I\u0027m going to China, give me money. I\u0027m, you know, I\u0027m going for a trip for some time. Then they will be like, child, no. You know, it\u0027s studying also. Yeah."
+    },
+    {
+        "id":  "turn-66",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "24:57",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-67",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "24:58",
+        "html":  "Like."
+    },
+    {
+        "id":  "turn-68",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "24:58",
+        "html":  "That. It\u0027s so good. It\u0027s so good. It\u0027s so clean. Poland\u0027s clean. Very clean, yes. Yeah, yeah. Vietnam is not clean. Yeah, it\u0027s not clean. Oh, where I am is clean. Where I am is very clean. There\u0027s no trash, but that\u0027s not normal. That\u0027s not normal at all. It\u0027s actually quite weird. Now I think about it, there\u0027s no trash here, which is really strange. Normally you go to like a river and the river is full of trash and you\u0027re like, what is going on? Very peculiar. But here where I am, there\u0027s no trash. Everyone\u0027s very clean, actually. I\u0027ve just realized, actually."
+    },
+    {
+        "id":  "turn-69",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:38",
+        "html":  "Yeah. That sounds nice, yeah. Cleanliness is very important. To me, at least, because, like, I am from Poland, and it\u0027s very clean here. Like, everywhere. Okay, maybe you were in the woods Well, woods is woods, so, you know, it might be clean. I don\u0027t like that. I hate that city. But otherwise, it\u0027s very clean. You know, everyone who comes to Poland is like, holy shit, it\u0027s so clean here. And then, for example, you know, you go abroad and you\u0027re like, oh, my God, everything is so dirty."
+    },
+    {
+        "id":  "turn-70",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "26:12",
+        "html":  "I think the dirtiest place is Thailand for sure. Thailand is the dirtiest I\u0027ve ever been. No, no, no, no, no, no, no. Yeah, yeah, Thailand\u0027s definitely the dirtiest. You can\u0027t walk down the street without like toxic waste and just sludge and you walk through bank. I hate Bangkok. I really hate Bangkok. And you just get the smell of the city just gets on you immediately. You can just feel the dirt on you."
+    },
+    {
+        "id":  "turn-71",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:42",
+        "html":  "Immediately. Oh, hell."
+    },
+    {
+        "id":  "turn-72",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "26:43",
+        "html":  "No. Oh, hell no. Sorry."
+    },
+    {
+        "id":  "turn-73",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:49",
+        "html":  "That\u0027s quite rude. Yeah, but so it\u0027s a good thing that it\u0027s China and it\u0027s clean. I really like that. Also, like there\u0027s, gosh, I can\u0027t, I haven\u0027t even been there and I want to come back already. Like there are so many places I want to see. You know, I used to be a huge fan of the US for some reason. I think it was mostly, you know, like, I don\u0027t want to say propaganda, but, you know, everyone, everyone also here was like American dream and so on. It\u0027s like there are so many great places to visit and, you know."
+    },
+    {
+        "id":  "turn-74",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "27:23",
+        "html":  "I was always like, I\u0027m going to live in America. I\u0027m going to live in America. And then when I had the ability to live in America, I was like, I\u0027m not living in America. I was like, I do not want to live there. It\u0027s a bit too, the people, when I\u0027m in America, they\u0027re so mean to each other. They\u0027re nice to me. Americans love me, but they\u0027re so mean to each other and I can\u0027t stand it. They\u0027re always shouting at each other and swearing and saying craziness and like in a small restaurant or something. So I was like, I can\u0027t really live there."
     }
 ];
     const STUDENT_STRENGTHS = [
     {
-        "time":  "🕒 04:11",
+        "time":  "🕒 01:58",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 04:11.",
-        "quote":  "Hania: \"I don\u0027t know what happened, but you left the meeting.\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 01:58.",
+        "quote":  "Hania: \"For her. Yeah, yeah, yeah. You made the right decision.\""
     },
     {
-        "time":  "🕒 08:16",
+        "time":  "🕒 14:43",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 08:16.",
-        "quote":  "Hania: \"No, I can hear it again. I hate wireless headphones for this kind of thing, that\u0027s why... Because it never works.\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 14:43.",
+        "quote":  "Hania: \"I love that feeling. I don\u0027t know why I\u0027m asking this, but how much luggage are you taking?\""
     },
     {
-        "time":  "🕒 08:33",
+        "time":  "🕒 20:41",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 08:33.",
-        "quote":  "Hania: \"[Laughter] Now I can hear myself even more than before... Just in case your microphone is offering...\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 20:41.",
+        "quote":  "Hania: \"December. Yeah, yeah, because it\u0027s still Christmas.\""
+    },
+    {
+        "time":  "🕒 27:23",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 27:23.",
+        "quote":  "Hania: \"I was always like, I\u0027m going to live in America. I\u0027m going to live in America. And then when I had the ability to live in America,...\""
     }
 ];
     const GENTLE_POLISHES = [
@@ -874,10 +1372,10 @@
     "note":  "Automated speech-to-text transcript synced from Krisp AI."
 };
     const CULTURAL_PLACES = {
-    "meta":  "12-06-2026",
+    "meta":  "12-13-2026",
     "badge":  "Lesson Overview",
     "title":  "Full Session Transcript \u0026 Vocabulary",
-    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 29 speaking turns and 4 highlighted B2–C2 vocabulary items.",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 74 speaking turns and 15 highlighted B2–C2 vocabulary items.",
     "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
     "tags":  [
                  "transcript",
@@ -887,44 +1385,44 @@
 };
     const QUIZ_QUESTIONS = [
     {
-        "q":  "1. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"In a clear, exact, and detailed way.\"?",
         "options":  [
-                        "absolutely",
-                        "actually",
-                        "understand"
+                        "specifically",
+                        "obviously",
+                        "honestly"
                     ],
         "correct":  0,
-        "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
+        "explain":  "\u0027specifically\u0027 (B2) — In a clear, exact, and detailed way."
     },
     {
-        "q":  "2. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"In a way that is easy to see or understand.\"?",
         "options":  [
-                        "actually",
-                        "understand",
-                        "recommend"
+                        "obviously",
+                        "honestly",
+                        "completely"
                     ],
         "correct":  0,
-        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
+        "explain":  "\u0027obviously\u0027 (B2) — In a way that is easy to see or understand."
     },
     {
-        "q":  "3. Which word or phrase from today\u0027s lesson means: \"To grasp the meaning, reason, or feeling of something.\"?",
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"Used to emphasize that you are speaking sincerely and truthfully.\"?",
         "options":  [
-                        "understand",
-                        "recommend",
-                        "resilience"
+                        "honestly",
+                        "completely",
+                        "especially"
                     ],
         "correct":  0,
-        "explain":  "\u0027understand\u0027 (B2) — To grasp the meaning, reason, or feeling of something."
+        "explain":  "\u0027honestly\u0027 (B2) — Used to emphasize that you are speaking sincerely and truthfully."
     },
     {
-        "q":  "4. Which word or phrase from today\u0027s lesson means: \"To suggest something as good, useful, or suitable.\"?",
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"Totally; in every way.\"?",
         "options":  [
-                        "recommend",
-                        "perspective",
-                        "resilience"
+                        "completely",
+                        "especially",
+                        "definitely"
                     ],
         "correct":  0,
-        "explain":  "\u0027recommend\u0027 (B2) — To suggest something as good, useful, or suitable."
+        "explain":  "\u0027completely\u0027 (B2) — Totally; in every way."
     }
 ];
     const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
