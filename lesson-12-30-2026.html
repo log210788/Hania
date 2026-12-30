@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="generator" content="Lesson publisher">
+<meta name="lesson-id" content="01a2c64b768775209cc230b5fb3db508">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--base:#f9f6f0;--card:rgba(255,253,249,.92);--line:#e6decb;--line2:#d9c8b0;--ink:#2b312e;--soft:#5c6660;--g1:rgba(238,208,181,.42);--g2:rgba(202,218,209,.48);--g3:rgba(246,241,231,.7);
+--sage:#3a5448;--sage1:#f4f7f5;--sage2:#cadad1;--rust:#854524;--rust1:#fcf6f0;--rust2:#eed0b5;--parch:#fbf9f5;--parch2:#dfd0b5;
+--serif:"Cormorant Garamond",Georgia,"Nanum Myeongjo",serif;--sans:"Plus Jakarta Sans",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+body[data-theme=winchester]{--base:#f3f6f5;--card:rgba(252,254,253,.93);--line:#d7e2dc;--line2:#b8ccc2;--ink:#26312d;--soft:#52635c;--g1:rgba(202,218,209,.5);--g2:rgba(219,228,238,.48);--g3:rgba(244,240,230,.55)}
+body[data-theme=twilight]{--base:#f5efe6;--card:rgba(253,249,242,.94);--line:#e2d2be;--line2:#cfaea0;--ink:#2d2622;--soft:#665850;--g1:rgba(226,176,134,.36);--g2:rgba(214,196,176,.42);--g3:rgba(235,220,202,.55)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 var(--sans);background:radial-gradient(at 8% 5%,var(--g1),transparent 52%),radial-gradient(at 92% 18%,var(--g2),transparent 52%),radial-gradient(at 50% 88%,var(--g3),transparent 58%),var(--base);background-attachment:fixed}
+#leaves{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.8}
+button{-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible,.tickbox input:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:8px}
+header{border-bottom:1px solid var(--line);background:rgba(251,249,245,.85)}
+.in{max-width:1180px;margin:auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 21px var(--serif);background:linear-gradient(135deg,#476858,#5b826f 50%,#be6f38)}
+.brand b{font:700 21px/1.15 var(--serif)}
+.ctl{display:flex;gap:8px;font-size:12px}
+.ctl>*{border:1px solid var(--parch2);border-radius:12px;background:rgba(255,255,255,.9)}
+.leaf{padding:7px 12px;font-weight:600}
+.moods{display:flex;padding:3px}
+.moods button{padding:4px 9px;border-radius:9px;color:var(--soft)}
+.moods [aria-pressed=true]{background:#f7e9db;color:#6c3921;font-weight:600}
+main{max-width:1180px;margin:auto;padding:28px 24px 64px;display:grid;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 36px;box-shadow:0 12px 36px -10px rgba(91,130,111,.1),0 4px 14px -3px rgba(43,49,46,.04)}
+.pill{display:inline-block;padding:3px 13px;border-radius:99px;background:#e4ece7;border:1px solid var(--sage2);color:#30443b;font-size:12.5px;font-weight:500}
+h1{font:700 42px/1.14 var(--serif);margin:12px 0 14px}
+h1 em{color:var(--rust);font-weight:600;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:14px}
+.sub{margin:0;white-space:nowrap}
+.bar{flex:1;max-width:260px;height:8px;border-radius:9px;background:#ede3d1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#5b826f,#d38c57);transition:width .3s}
+.top{display:grid;gap:14px;margin-top:26px}
+.top section{border-radius:18px;padding:18px 20px;border:1px solid var(--parch2);background:var(--parch)}
+.top .focus{border-color:var(--rust2);background:var(--rust1)}
+.top .words{border-color:var(--sage2);background:var(--sage1)}
+h2{font:700 22px/1.2 var(--serif);margin:0 0 8px}
+.top ol,.top ul{margin:0;padding:0;list-style:none}
+.top li,summary{padding:4px 0}
+.top small{color:var(--soft);font-size:14px}
+.focus li,.words li,summary{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.focus li span,.words li span{font-weight:600}
+summary{cursor:pointer;list-style:none;font-weight:600;-webkit-tap-highlight-color:transparent}
+summary small{font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary small::after,time::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+details[open] summary small::after,li.open time::after{transform:rotate(-135deg)}
+details ul{padding:0 0 6px!important}
+details li{color:var(--soft);font-size:14px}
+.tip{margin:0 0 14px;color:var(--soft);font-size:14px}
+.heads{display:none}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#list li{border:1px solid var(--parch2);border-radius:18px;background:var(--parch);overflow:hidden}
+.said{display:flex;align-items:flex-start;gap:2px;padding:0 6px 0 4px}
+.line{flex:1;min-width:0;text-align:left;padding:12px 0 14px;display:block}
+time{display:block;font:500 12px/1.7 var(--mono);color:var(--rust)}
+.txt{margin:0;overflow-wrap:anywhere}
+.copy{flex:none;min-width:44px;min-height:44px;margin-top:8px;display:grid;place-items:center;color:var(--soft);font-size:12px}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.copy span{display:none}
+.copy.done{color:var(--sage)}.copy.done svg{display:none}.copy.done span{display:block}
+.tickbox{flex:none;width:44px;height:44px;margin-top:6px;display:grid;place-items:center;cursor:pointer}
+.tickbox input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #8b9690;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}
+.tickbox input:checked{background:#476858;border-color:#476858}
+.tickbox input:checked::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.better{display:none;padding:12px 16px 14px 48px;background:var(--sage1);border-top:1px solid var(--sage2)}
+.better .copy{display:none}
+li.open .better{display:block}
+.better b{color:var(--sage);font-weight:700;background:linear-gradient(120deg,rgba(226,176,134,.28),rgba(165,191,177,.34));border-radius:5px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.why{margin:5px 0 0;color:var(--soft);font-size:14px}
+.done-row .line .txt,.done-row .better .fix{opacity:.55}
+.full{display:inline-block;margin-top:24px;padding:11px 20px;border-radius:14px;background:var(--sage);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.whole>summary{font:700 22px/1.2 var(--serif)}
+.whole>summary::after{content:' +'}.whole[open]>summary::after{content:' \2212'}
+.turn{margin:14px 0;overflow-wrap:anywhere}.turn time::after{display:none}
+.links ul{list-style:none;margin:0;padding:0}.links a{display:inline-block;padding:8px 0;color:var(--sage);font-weight:600}
+@media(max-width:759px){.in{padding:8px 14px}.brand b{font-size:18px}.mark{width:34px;height:34px;border-radius:12px;font-size:18px}.moods{display:none}.leaf{padding:5px 9px;font-size:11px}
+ main{padding:14px 12px 40px;gap:14px}.card{padding:20px 14px;border-radius:22px}h1{font-size:31px;margin:9px 0 10px}.top{gap:10px;margin-top:18px}.top section{padding:12px 14px}.top li,summary{padding:2px 0}h2{font-size:20px;margin-bottom:4px}
+ .in{flex-wrap:nowrap}.ctl{flex:none}.words ul{display:flex;flex-wrap:wrap;gap:0 18px}}
+@media(min-width:760px){
+ .top{grid-template-columns:1fr 1.15fr .85fr}.top.two{grid-template-columns:1.2fr 1fr}
+ .tip,time::after{display:none}
+ .heads{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:10px}
+ .heads span{font:700 24px/1.2 var(--serif);padding-left:20px}
+ #list li{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;background:none;overflow:visible}
+ .said,.better,li.open .better{display:flex;border:1px solid var(--parch2);border-radius:18px;background:var(--parch)}
+ .said{padding:0 8px 0 6px}
+ .better,li.open .better{gap:2px;padding:0 8px 0 20px;border-color:var(--sage2);background:var(--sage1)}
+ .line{cursor:text;user-select:text}
+ .better .fix{flex:1;min-width:0;padding:32px 0 14px}
+ .better .copy{display:grid;align-self:flex-start}
+}
+@media print{#leaves,.ctl{display:none}.better{display:block!important}}
+</style></head><body data-theme="kensington">
+<canvas id="leaves" aria-hidden="true"></canvas>
+<header><div class="in"><div class="brand"><span class="mark" aria-hidden="true"></span><b></b></div>
+<div class="ctl"><button class="leaf"></button><div class="moods"></div></div></div></header>
+<main>
+<div class="card">
+<span class="pill"></span>
+<h1></h1>
+<div class="prog"><p class="sub"></p><div class="bar" aria-hidden="true"><i></i></div></div>
+<div class="top">
+ <section class="focus"><h2>Practise these three</h2><ol></ol></section>
+ <section class="repeats"><h2>These keep coming back</h2></section>
+ <section class="words"><h2>Five words to keep</h2><ul></ul></section>
+</div>
+</div>
+<div class="card">
+<p class="tip">Tap a sentence to see the natural version.</p>
+<div class="heads"><span>You said</span><span>More natural</span></div>
+<ol id="list"></ol>
+</div>
+<details class="card whole"><summary>Full transcript</summary><div class="turns"></div></details>
+<div class="card links"><h2>More</h2><ul></ul></div>
+</main><script>
+// Filled in by Lesson publisher. In "better", *stars* mark the changed words.
+const LESSON = {
+ "id": "01a2c64b768775209cc230b5fb3db508",
+ "student": "Hania",
+ "lesson": "30 December",
+ "date": "30 December 2026",
+ "focus": [
+  {
+   "fix": "place of simply and still",
+   "example": "The games I still sometimes pay for."
+  },
+  {
+   "fix": "in general, not overall",
+   "example": "I hate parties in general."
+  },
+  {
+   "fix": "on a computer",
+   "example": "I use AI on my computer."
+  }
+ ],
+ "repeats": [],
+ "words": [
+  [
+   "layover",
+   "a wait between two flights"
+  ],
+  [
+   "safeguard",
+   "a rule or tool that protects people"
+  ],
+  [
+   "unprecedented",
+   "never seen before"
+  ],
+  [
+   "etiquette",
+   "the rules of polite behaviour"
+  ],
+  [
+   "secluded",
+   "quiet and far from other people"
+  ]
+ ],
+ "sentences": [
+  {
+   "time": "part 1, 08:18",
+   "said": "if you don't get, you know, the dorms",
+   "better": "if you don't get, you know, *a place in* the dorms",
+   "why": "You get \"a place\" or \"a room\" in the dorms."
+  },
+  {
+   "time": "part 1, 10:37",
+   "said": "And then they're saturday and sunday so we have free time",
+   "better": "And then *it's Saturday and Sunday*, so we have free time",
+   "why": "For days and times, use \"it's\"."
+  },
+  {
+   "time": "part 1, 16:23",
+   "said": "maybe it kind of relates to how they are trained simply",
+   "better": "maybe it *simply* relates to how they are *trained*",
+   "why": "Put \"simply\" before the verb. At the end it means \"in a simple way\"."
+  },
+  {
+   "time": "part 1, 20:03",
+   "said": "simply the AI wasn't as good anymore",
+   "better": "the AI *simply* wasn't as good anymore",
+   "why": "\"Simply\" goes after the subject."
+  },
+  {
+   "time": "part 1, 21:38",
+   "said": "if those are like, you know, regular people for regular tasks",
+   "better": "if *it's*, like, you know, regular people *doing* regular tasks",
+   "why": "People \"do\" tasks."
+  },
+  {
+   "time": "part 1, 30:56",
+   "said": "you cut down one head",
+   "better": "you cut *off* one head",
+   "why": "You cut \"down\" a tree, but cut \"off\" a part of something."
+  },
+  {
+   "time": "part 1, 37:16",
+   "said": "now it's more or less equal",
+   "better": "now *they're* more or less *the same price*",
+   "why": "\"Books\" is plural, and \"the same price\" is clearer than \"equal\"."
+  },
+  {
+   "time": "part 1, 39:00",
+   "said": "The only things I actually do pay for still sometimes are games.",
+   "better": "The only things I *still sometimes pay for* are games.",
+   "why": "\"Still\" and \"sometimes\" go before the main verb."
+  },
+  {
+   "time": "part 1, 39:00",
+   "said": "i played a few months ago hogwarts legacy",
+   "better": "I played *Hogwarts Legacy a few months ago*",
+   "why": "Put the thing right after the verb, and the time at the end."
+  },
+  {
+   "time": "part 2, 03:03",
+   "said": "I don't think it's released for laptops, right, or in computers yet",
+   "better": "I don't think it's *been* released for laptops, right, or *for* computers yet",
+   "why": "With \"yet\", use \"has been\". Repeat the same small word: \"for\"."
+  },
+  {
+   "time": "part 2, 03:40",
+   "said": "I have the whole, you know, February free",
+   "better": "I have, you know, *all of* February free",
+   "why": "Say \"all of February\" or \"the whole of February\"."
+  },
+  {
+   "time": "part 2, 17:16",
+   "said": "I'm not using AI in my computers to its full potential",
+   "better": "I'm not using AI *on* my computers to its full potential",
+   "why": "Programs run \"on\" a computer."
+  },
+  {
+   "time": "part 3, 00:04",
+   "said": "walking around with the two suitcases because there is the big one and there is the small one",
+   "better": "walking around with *two suitcases, a big one and a small one*",
+   "why": "The first time you talk about something, use \"a\", not \"the\"."
+  },
+  {
+   "time": "part 3, 09:13",
+   "said": "hate parties overall",
+   "better": "hate parties *in general*",
+   "why": "\"Overall\" is for a final opinion. \"In general\" means all of them."
+  }
+ ],
+ "transcript": [],
+ "links": [
+  [
+   "Lesson: 27 December",
+   "lesson-12-27-2026.html"
+  ]
+ ]
+};
+const $=s=>document.querySelector(s), el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const KEY='practised-'+LESSON.id;let done;try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(_){done=[]}
+document.title=LESSON.student+"'s Peaceful English Sanctuary | "+LESSON.lesson;$('.mark').textContent=LESSON.student[0];$('.brand b').textContent=LESSON.student+"'s Peaceful English Sanctuary";$('h1').append('Your sentences from ',el('em','',LESSON.lesson));$('.pill').textContent=LESSON.date;
+function count(){const n=LESSON.sentences.length;$('.sub').textContent=done.length+' of '+n+' practised';$('.bar i').style.width=100*done.length/n+'%'}
+LESSON.focus.forEach(f=>{const li=el('li');li.append(el('span','',f.fix),el('small','',f.example));$('.focus ol').append(li)});
+if(!LESSON.repeats.length){$('.repeats').remove();$('.top').classList.add('two')}
+LESSON.repeats.forEach(r=>{const d=el('details'),s=el('summary','',r.title);s.append(el('small','',r.count));const u=el('ul');r.seen.forEach(([n,q])=>u.append(el('li','',n+': '+q)));d.append(s,u);$('.repeats').append(d)});
+LESSON.words.forEach(([w,t])=>{const li=el('li');li.append(el('span','',w),el('small','',t));$('.words ul').append(li)});
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span>';
+function copyBtn(label,text){const b=el('button','copy');b.innerHTML=ICON;b.setAttribute('aria-label',label);b.onclick=async()=>{let ok=true;
+ try{await navigator.clipboard.writeText(text)}catch(_){const a=el('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ b.querySelector('span').textContent=ok?'Copied':'Not copied';b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1400)};return b}
+LESSON.sentences.forEach((s,i)=>{const li=el('li'),said=el('div','said'),plain=s.better.replace(/\*/g,'');
+ const lab=el('label','tickbox'),box=el('input');box.type='checkbox';box.checked=done.includes(i);box.setAttribute('aria-label','I have practised: '+plain);lab.append(box);
+ li.classList.toggle('done-row',box.checked);
+ box.onchange=()=>{done=done.filter(x=>x!==i);if(box.checked)done.push(i);li.classList.toggle('done-row',box.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}count()};
+ const line=el('button','line');line.setAttribute('aria-expanded','false');line.setAttribute('aria-controls','a'+i);line.append(el('time','',s.time),el('span','txt',s.said));
+ line.onclick=()=>{if(!String(getSelection()))line.setAttribute('aria-expanded',li.classList.toggle('open'))};
+ said.append(lab,line,copyBtn('Copy your sentence',s.said));
+ const better=el('div','better'),fix=el('div','fix'),p=el('p','txt');better.id='a'+i;
+ s.better.split('*').forEach((x,j)=>x&&p.append(j%2?el('b','',x):x));fix.append(p,el('p','why',s.why));better.append(fix,copyBtn('Copy the natural sentence',plain));
+ li.append(said,better);$('#list').append(li)});
+count();
+if(!LESSON.transcript.length)$('.whole').remove();
+LESSON.transcript.forEach(([t,who,x])=>{const p=el('p','turn');p.append(el('time','',t));if(who)p.append(el('b','',who+': '));p.append(x);$('.turns').append(p)});
+if(!LESSON.links.length)$('.links').remove();
+LESSON.links.forEach(([name,href])=>{const li=el('li'),a=el('a','',name);a.href=href;li.append(a);$('.links ul').append(li)});
+// Colour moods and falling leaves, the same as on the other lesson pages
+const MOODS=[['kensington','Bath Stone'],['winchester','Winchester Mist'],['twilight','Warm Study']];
+function mood(m){document.body.dataset.theme=m;document.querySelectorAll('.moods button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('mood',m)}catch(_){}}
+MOODS.forEach(([m,name])=>{const b=el('button','',name);b.dataset.m=m;b.onclick=()=>mood(m);$('.moods').append(b)});
+let saved;try{saved=localStorage.getItem('mood')}catch(_){}
+mood(MOODS.some(x=>x[0]===saved)?saved:'kensington');
+const cv=$('#leaves'),cx=cv.getContext('2d'),COL=['rgba(190,111,56,.42)','rgba(211,140,87,.40)','rgba(165,191,177,.42)','rgba(203,179,142,.45)'];
+let leaves=[],on=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,raf=0;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',size);size();
+function fall(){cx.clearRect(0,0,cv.width,cv.height);if(!on)return;t+=.01;leaves.forEach(l=>{l.y+=l.vy;l.x+=l.vx+Math.sin(t+l.o)*.45;l.a+=l.s;
+ if(l.y>cv.height+20){l.y=-20;l.x=Math.random()*cv.width}if(l.x>cv.width+20)l.x=-20;
+ cx.save();cx.translate(l.x,l.y);cx.rotate(l.a);cx.fillStyle=l.c;cx.beginPath();cx.ellipse(0,0,l.r,l.r*.52,0,0,7);cx.fill();cx.restore()});raf=requestAnimationFrame(fall)}
+function setLeaves(){$('.leaf').textContent=on?'Leaves: Gentle':'Leaves: Still';cancelAnimationFrame(raf);
+ leaves=Array.from({length:innerWidth<760?8:15},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:6+Math.random()*8,vy:.35+Math.random()*.55,vx:.25+Math.random()*.45,a:Math.random()*6,s:(Math.random()-.5)*.014,o:Math.random()*100,c:COL[i%4]}));fall()}
+$('.leaf').onclick=()=>{on=!on;setLeaves()};setLeaves();
+</script></body></html>

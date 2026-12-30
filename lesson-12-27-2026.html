@@ -1,0 +1,3473 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Hania's Peaceful English Sanctuary | Latest Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          D
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Diego's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 02 • The 16-Second Pitch, Economic Debate, Two Truths and a Lie & Game of Life
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Dialogue Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">52 Items</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & Spanish equivalents</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">12 Fixes</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted speech-to-text errors & 6 phrasing polishes</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Masterclass</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Topics & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Stage breakdowns, flashcards & quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Natural Strengths</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Masterclass Topics & Strategy</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Speaking Workshop — With Vocabulary Explained Right In Context
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="Hania" id="opt-student-speaker">Hania's Turns Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4 shadow-sm" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2 border-b border-[#e6decb] pb-3">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold flex items-center gap-1.5">
+                <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
+                Vocabulary Spotlight
+              </span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">🇪🇸 Conexión en español:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
+
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MASTERCLASS TOPICS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Masterclass Frameworks & Strategic Breakdowns</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-semibold text-stone-700 transition">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-xs font-semibold text-sage-800 transition">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-xs font-semibold text-white transition">Next →</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Concept to Our Lesson</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 3 Thoughtful Conversation Prompts -->
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-2 text-autumn-800 font-serif font-bold text-2xl">
+          <i data-lucide="coffee" class="w-5 h-5 text-autumn-600"></i>
+          <span>3 Thoughtful Conversation Prompts for Hania (For Next Lesson)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 01 • The 16-Second Elevator Pitch</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Concise Persuasion Under Pressure</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Pick a workplace proposal, audio tech upgrade, or public policy idea. Set a 16-second timer and pitch your argument directly, anchoring your points around tangible citizen impact (quality of life), concrete actions, and measurable outcomes.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-autumn-500">
+            <span class="text-[11px] font-mono uppercase text-autumn-700 font-semibold">Prompt 02 • Conceptual Nuance</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Distinguishing Near-Synonyms</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Practice explaining the delicate boundary between two related philosophical or emotional states without using their direct names (e.g., <em>Knowledge</em> vs. <em>Wisdom</em>, <em>Ambition</em> vs. <em>Contentment</em>, or <em>Love</em> vs. <em>Attachment</em>). Highlight who benefits and where superficiality ends.
+            </p>
+          </div>
+          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
+            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 03 • Storytelling with Suspense</span>
+            <h4 class="font-serif font-bold text-lg text-slatewarm-900">The Strategic Narrative Twist</h4>
+            <p class="text-stone-600 leading-relaxed">
+              Recount a surprising real-life experience (such as your Mallorca wedding encounter or meeting FC Barcelona staff). Structure your narrative so that the surprising identity or unexpected outcome is withheld until the very last sentence to build maximum curiosity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const LESSON_CONFIG = {
+      studentName: "Hania",
+      lessonNumber: "Latest Lesson",
+      lessonDate: "December 27, 2026",
+      lessonSubtitle: "Krisp AI Synced Transcript • 257 Turns • 20 Key Vocabulary Items",
+      l1FlagAndLabel: "🌍 Context Note:",
+      heroHeadingHtml: `Welcome, Hania — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
+      heroIntroText: "Here is your tidy transcript from December 27, 2026 with exact timestamps and 20 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "obviously"
+    };
+
+    const VOCAB_DB = {
+    "obviously":  {
+                      "word":  "obviously",
+                      "ipa":  "/ˈɒb.vi.əs.li/",
+                      "pos":  "adverb",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "In a way that is easy to see or understand.",
+                      "quote":  "Hania (32:17): \"Yeah, I\u0027ve seen that there are some, and maybe also I\u0027m thinking, but I will have to check the prices, because I\u0027ll be in Shenzhen, and so o...\"",
+                      "es":  "obviously",
+                      "turnId":  "turn-84",
+                      "time":  "32:17"
+                  },
+    "honestly":  {
+                     "word":  "honestly",
+                     "ipa":  "/ˈɒn.ɪst.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "emotions",
+                     "def":  "Used to emphasize that you are speaking sincerely and truthfully.",
+                     "quote":  "Hania (01:08): \"Like, with, you know, against them because they were so loud. This time it actually got a bit concerning because I think the woman was screa...\"",
+                     "es":  "honestly",
+                     "turnId":  "turn-8",
+                     "time":  "01:08"
+                 },
+    "absolutely":  {
+                       "word":  "absolutely",
+                       "ipa":  "/ˌæb.səˈluːt.li/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "emotions",
+                       "def":  "Completely and without any doubt.",
+                       "quote":  "Hania (03:13): \"I did, and maybe I will meet with this guy who I met, but we\u0027ll see because I think he is in Serbia. Or Turkey or something like that. So I\u0027...\"",
+                       "es":  "absolutely",
+                       "turnId":  "turn-10",
+                       "time":  "03:13"
+                   },
+    "especially":  {
+                       "word":  "especially",
+                       "ipa":  "/ɪˈspeʃ.əl.i/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Particularly; above all others.",
+                       "quote":  "Hania (03:13): \"I did, and maybe I will meet with this guy who I met, but we\u0027ll see because I think he is in Serbia. Or Turkey or something like that. So I\u0027...\"",
+                       "es":  "especially",
+                       "turnId":  "turn-10",
+                       "time":  "03:13"
+                   },
+    "unfortunately":  {
+                          "word":  "unfortunately",
+                          "ipa":  "/ʌnˈfɔː.tʃən.ət.li/",
+                          "pos":  "adverb",
+                          "level":  "B2",
+                          "cat":  "emotions",
+                          "def":  "Used to say that something is sad, disappointing, or unlucky.",
+                          "quote":  "Hania (14:37): \"Poland? Yes. So at least there is that because when I see like the price of your universities, like that\u0027s insane. But no, universities are ...\"",
+                          "es":  "unfortunately",
+                          "turnId":  "turn-22",
+                          "time":  "14:37"
+                      },
+    "definitely":  {
+                       "word":  "definitely",
+                       "ipa":  "/ˈdef.ɪ.nət.li/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Without any doubt; certainly.",
+                       "quote":  "Hania (10:01): \"Yeah. I\u0027m sorry. Yeah, but you know, I forgot to mention that because in the first year they failed to put in the main, the main course or l...\"",
+                       "es":  "definitely",
+                       "turnId":  "turn-18",
+                       "time":  "10:01"
+                   },
+    "actually":  {
+                     "word":  "actually",
+                     "ipa":  "/ˈæk.tʃu.ə.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "In fact or really—often used to clarify or gently correct.",
+                     "quote":  "Hania (00:31): \"Yeah, typical dinners, really. Hold on, let me think. But actually, the second day of Christmas was quite, I mean, actually, that\u0027s the firs...\"",
+                     "es":  "actually",
+                     "turnId":  "turn-6",
+                     "time":  "00:31"
+                 },
+    "comfortable":  {
+                        "word":  "comfortable",
+                        "ipa":  "/ˈkʌm.fə.tə.bəl/",
+                        "pos":  "adjective",
+                        "level":  "B2",
+                        "cat":  "emotions",
+                        "def":  "Feeling relaxed, at ease, and free from stress.",
+                        "quote":  "Hania (68:13): \"Oh, hell nah, no. I walk in regular shoes also because I have those orthopedic insoles. I think that\u0027s what they\u0027re called. I mean, I don\u0027t ...\"",
+                        "es":  "comfortable",
+                        "turnId":  "turn-242",
+                        "time":  "68:13"
+                    },
+    "experience":  {
+                       "word":  "experience",
+                       "ipa":  "/ɪkˈspɪə.ri.əns/",
+                       "pos":  "noun",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Knowledge or skill gained from doing something over time.",
+                       "quote":  "Hania (23:49): \"Oh, I love that. I mean, it\u0027s a choice, certainly, you know, to eat all of those insects, but it\u0027s an experience.\"",
+                       "es":  "experience",
+                       "turnId":  "turn-48",
+                       "time":  "23:49"
+                   },
+    "relationship":  {
+                         "word":  "relationship",
+                         "ipa":  "/rɪˈleɪ.ʃən.ʃɪp/",
+                         "pos":  "noun",
+                         "level":  "B2",
+                         "cat":  "emotions",
+                         "def":  "The way two or more people are connected or behave toward each other.",
+                         "quote":  "Hania (38:24): \"I mean, no, I mostly watch edits from movies. So mostly like I\u0027ve been watching, I\u0027ve watched, oh, I love that movie, Project Hail Mary. Yea...\"",
+                         "es":  "relationship",
+                         "turnId":  "turn-124",
+                         "time":  "38:24"
+                     },
+    "situation":  {
+                      "word":  "situation",
+                      "ipa":  "/ˌsɪtʃ.uˈeɪ.ʃən/",
+                      "pos":  "noun",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "The set of conditions and facts at a particular time and place.",
+                      "quote":  "Hania (03:13): \"I did, and maybe I will meet with this guy who I met, but we\u0027ll see because I think he is in Serbia. Or Turkey or something like that. So I\u0027...\"",
+                      "es":  "situation",
+                      "turnId":  "turn-10",
+                      "time":  "03:13"
+                  },
+    "difference":  {
+                       "word":  "difference",
+                       "ipa":  "/ˈdɪf.ər.əns/",
+                       "pos":  "noun",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "The way in which two or more things are not the same.",
+                       "quote":  "Hania (18:16): \"We are broke students, so keep that in mind. So that 200 is quite, you know, makes quite a difference. And by the way, the university now ow...\"",
+                       "es":  "difference",
+                       "turnId":  "turn-34",
+                       "time":  "18:16"
+                   },
+    "communicate":  {
+                        "word":  "communicate",
+                        "ipa":  "/kəˈmjuː.nɪ.keɪt/",
+                        "pos":  "verb",
+                        "level":  "B2",
+                        "cat":  "rhythm",
+                        "def":  "To share information, ideas, or feelings clearly with others.",
+                        "quote":  "Louie (26:15): \"Yeah. So I\u0027m not saying they do it, but if they do do it, okay, you want to go to a table with some blackjack or something. And play with so...\"",
+                        "es":  "communicate",
+                        "turnId":  "turn-61",
+                        "time":  "26:15"
+                    },
+    "understand":  {
+                       "word":  "understand",
+                       "ipa":  "/ˌʌn.dəˈstænd/",
+                       "pos":  "verb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "To grasp the meaning, reason, or feeling of something.",
+                       "quote":  "Hania (10:01): \"Yeah. I\u0027m sorry. Yeah, but you know, I forgot to mention that because in the first year they failed to put in the main, the main course or l...\"",
+                       "es":  "understand",
+                       "turnId":  "turn-18",
+                       "time":  "10:01"
+                   },
+    "recommend":  {
+                      "word":  "recommend",
+                      "ipa":  "/ˌrek.əˈmend/",
+                      "pos":  "verb",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "To suggest something as good, useful, or suitable.",
+                      "quote":  "Hania (70:06): \"No problem. Yeah, recommend it to me. I\u0027ll have to still buy. Oh, gosh, I have to buy an eSIM. That is one expensive trip, but that\u0027s okay. ...\"",
+                      "es":  "recommend",
+                      "turnId":  "turn-250",
+                      "time":  "70:06"
+                  },
+    "strategy":  {
+                     "word":  "strategy",
+                     "ipa":  "/ˈstræt.ə.dʒi/",
+                     "pos":  "noun",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "A careful plan designed to achieve a long-term goal.",
+                     "quote":  "Louie (47:24): \"Series No, disagree. No, because it\u0027s HBO. So remember how Game of Thrones, would come out and it would be the talk of the town. So as they ...\"",
+                     "es":  "strategy",
+                     "turnId":  "turn-151",
+                     "time":  "47:24"
+                 },
+    "figure-out":  {
+                       "word":  "figure out",
+                       "ipa":  "/ˈfɪɡ.ər aʊt/",
+                       "pos":  "phrasal verb",
+                       "level":  "B2",
+                       "cat":  "idioms",
+                       "def":  "To understand or solve something after thinking about it.",
+                       "quote":  "Hania (55:20): \"Really good. Yeah, it was so cool. I\u0027m really curious, you know. And definitely after that, I\u0027ll actually get back to, I mean, get back to, ...\"",
+                       "es":  "figure out",
+                       "turnId":  "turn-180",
+                       "time":  "55:20"
+                   },
+    "fair-enough":  {
+                        "word":  "fair enough",
+                        "ipa":  "/feər ɪˈnʌf/",
+                        "pos":  "idiom",
+                        "level":  "B2",
+                        "cat":  "idioms",
+                        "def":  "Used to accept someone\u0027s point or explanation as reasonable.",
+                        "quote":  "Louie (67:34): \"Fair enough, fair enough. You can get them like disposable ones, like they last for like a year, but they\u0027re like $2 in a bag.\"",
+                        "es":  "fair enough",
+                        "turnId":  "turn-237",
+                        "time":  "67:34"
+                    },
+    "work-out":  {
+                     "word":  "work out",
+                     "ipa":  "/wɜːk aʊt/",
+                     "pos":  "phrasal verb",
+                     "level":  "B2",
+                     "cat":  "idioms",
+                     "def":  "To exercise, or to find a solution / turn out well.",
+                     "quote":  "Hania (55:20): \"Really good. Yeah, it was so cool. I\u0027m really curious, you know. And definitely after that, I\u0027ll actually get back to, I mean, get back to, ...\"",
+                     "es":  "work out",
+                     "turnId":  "turn-180",
+                     "time":  "55:20"
+                 },
+    "culture":  {
+                    "word":  "culture",
+                    "ipa":  "/ˈkʌl.tʃər/",
+                    "pos":  "noun",
+                    "level":  "B2",
+                    "cat":  "travel",
+                    "def":  "The customs, arts, social institutions, and habits of a group or nation.",
+                    "quote":  "Hania (46:58): \"Yeah i think like it\u0027s quite exceptional harry potter like and it\u0027s all you know culture and so on so it\u0027s it\u0027s quite interesting to see but...\"",
+                    "es":  "culture",
+                    "turnId":  "turn-150",
+                    "time":  "46:58"
+                }
+};
+    const TRANSCRIPT_TURNS = [
+    {
+        "id":  "turn-1",
+        "chapterId":  "chap-1",
+        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
+        "speaker":  "Louie",
+        "time":  "00:00",
+        "html":  "Hey, hello, how are you?"
+    },
+    {
+        "id":  "turn-2",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "00:01",
+        "html":  "Hello. Oh, hold on. Like, oh, now I can see. Okay. Okay, I\u0027m just fixing the sound. Okay, perfect. How are you today?"
+    },
+    {
+        "id":  "turn-3",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:10",
+        "html":  "Yeah, very good. Merry Christmas. How was your Christmas?"
+    },
+    {
+        "id":  "turn-4",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "00:13",
+        "html":  "Merry Christmas. Yeah, it was also good, but so tiring. I\u0027m like, I am so done with all the family events. Like, so many of."
+    },
+    {
+        "id":  "turn-5",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "00:25",
+        "html":  "And what did you do? Did you do anything special or just typical dinner?"
+    },
+    {
+        "id":  "turn-6",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "00:31",
+        "html":  "Yeah, typical dinners, really. Hold on, let me think. But \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e, the second day of Christmas was quite, I mean, \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e, that\u0027s the first day, was quite eventful, but not, you know, due to the family, like, meeting or anything, but later, you know, I went to my dad\u0027s and then I came back home. And I\u0027m in my room. My mom is also in the room next to me. And sometimes the neighbors downstairs, like, argue sometimes, like, they are quite loud. And shout at each other and so on. And \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e, my mom went to."
+    },
+    {
+        "id":  "turn-7",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "01:07",
+        "html":  "Court."
+    },
+    {
+        "id":  "turn-8",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "01:08",
+        "html":  "Like, with, you know, against them because they were so loud. This time it actually got a bit concerning because I think the woman was screaming like police, police, I am begging, you know, please. And this kind of stuff. And she was begging the guy, I think, to give her the phone. And, you know, mind you, the walls are thick. Like the walls here are not very thick. Hold on, let me just take the headphones off. It\u0027s much better. So it got concerning and I keep telling my mom, like, let\u0027s call the police because this is getting weird. And in the end, we called the police, like, Okay, that\u0027s. Can you hear me? Okay, so after. Yeah, 20 minutes of, you know, that, we called the police. And actually, I was surprised because I wasn\u0027t sure whether the police would come. And they came, and they, they entered, and, you know, after a few minutes, I think, a few minutes, a few seconds of listening through their door, there started banging on the door, and they are like, you know, under us, and it was so loud. It literally shook the building, so that was crazy. And yeah, so they came in, they, I think, arrested the guy. Yeah, and they took him away you know, to Yeah, yeah. It\u0027s over. Yeah, but I was \u003cspan class=\"vocab-mark\" data-vkey=\"honestly\" onclick=\"inspectVocab(\u0027honestly\u0027)\"\u003ehonestly\u003c/span\u003e surprised because, like, you know, I live in a great city in Poland, but there are some cities where the police, you know, they don\u0027t even show up because, like, domestic violence is so common that they just, you know, say there is nothing we can do. So they just even don\u0027t even show up. But, yeah, otherwise it was great. I got a few presents. Mostly cosmetics, which is amazing. Let\u0027s see. Yeah, and now I can\u0027t wait, you know, for a break. But tomorrow I have to go to Warsaw again to get my documents. That\u0027s not really a break because I have to go there in the morning. It\u0027s a few hours away."
+    },
+    {
+        "id":  "turn-9",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "03:09",
+        "html":  "You\u0027ll meet some new people, didn\u0027t you meet some people last time?"
+    },
+    {
+        "id":  "turn-10",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "03:13",
+        "html":  "I did, and maybe I will meet with this guy who I met, but we\u0027ll see because I think he is in Serbia. Or Turkey or something like that. So I\u0027m not sure. He\u0027s yet to respond. But yeah, otherwise, great. But well, it was, all the, let\u0027s say, the main, theme this week and last week was the scholarship issue at university, which is \u003cspan class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab(\u0027absolutely\u0027)\"\u003eabsolutely\u003c/span\u003e crazy because usually, you know, this Polish universities, \u003cspan class=\"vocab-mark\" data-vkey=\"especially\" onclick=\"inspectVocab(\u0027especially\u0027)\"\u003eespecially\u003c/span\u003e this university, like they all seem to be a bit of a mess, chaos really, but I usually don\u0027t mind chaos, but in this instance it\u0027s very annoying because a lot of money that they kind of probably sent the wrong people, but basically The \u003cspan class=\"vocab-mark\" data-vkey=\"situation\" onclick=\"inspectVocab(\u0027situation\u0027)\"\u003esituation\u003c/span\u003e is that in order to complete your first year at university, mind you, I am in the second one, in order to complete the first one, you need to alongside the regular subjects complete some of those courses. Like, for example, the first eight course or like library course and so on. And the main one is like, ah, okay. Regarding the rules of the university and so on and so forth. And we completed it last year, most of them are online except for the main one with the rules, which is like, which was in a like an assembly hall or something. And we completed it last year, but we couldn\u0027t see it in our, in the system that it was like completed, that it\u0027s actually, you know, completed, it\u0027s done, like any other subject. And that\u0027s why, like, our average, actually, I will show you the average was 0.00, even though you had like all of the subject other subjects completed And hold on, I will show you something. And because it\u0027s like, it\u0027s so, it\u0027s so stupid. Like, okay, can you see my screen? Okay, you can see my screen. So this is the university like page. Ah, I guess maybe, no, I didn\u0027t make, it\u0027s never mind. Okay, so basically this is the average, right? Out of five. This is the average and like here where I have my subjects. So this is like the third term. This is the first term. And here are the courses. And there are not completed still, even though I\u0027m in the second year. And this is like what my average is technically in that first year. And, you know, the second is first term and the second term is fine. And the third term, oh, I don\u0027t have my grades yet for that. So, basically, the issue was that we, me along a few other people, we don\u0027t have those courses completed. Even though we have been asking the dean\u0027s office or the administration to like, because we technically have them completed. We even are on the list. So we\u0027ve been asking them to put it in the system for a year. And I have many messages to prove that. And they were like, yeah, well, it\u0027s our mistake. You know, one guy actually texted me. It\u0027s not your fault. The protocols were closed before they could put all the grades even in, even though we need them to actually complete the first year. Yeah, that was the case. And so I did not get the scholarship and I went to the, actually, my friends and I went to the committee and they were like, okay, but they don\u0027t just see, you know, in the system that we, they see in the system that we don\u0027t have them completed. So they, you know, it\u0027s rejected, even though we have been asking the dean\u0027s office for a year to put them in the system. We are on the list and you know, mind you, they are required to finish the first year. I am in my second year with no issues. I am, you know, on all of the lists and so on and so forth. So now basically they told us to write an appeal. And, you know, prove that we\u0027ve done those courses. And so they will gather and, you know, like maybe they will actually give us the scholarships. But only like 10% of, you know, 10% of students in one major can get those scholarships. So it is very likely. And she said that, that they will have to, you know, take away from the people on the bottom of that list."
+    },
+    {
+        "id":  "turn-11",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:45",
+        "html":  "What is going on? Hang on a minute."
+    },
+    {
+        "id":  "turn-12",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "07:47",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-13",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "07:51",
+        "html":  "That is absolutely crazy. How can they get away with it?"
+    },
+    {
+        "id":  "turn-14",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "07:56",
+        "html":  "Honestly, like, I have no idea. And I told her, I told her, like, those courses are required to complete the first year. So even though they are not, you know, in the system, they are required to finish the first year to graduate, like, the first year. And she was like, well, but you know how it is. I don\u0027t know how it is. With these systems and so on. So basically, it\u0027s the dean\u0027s office\u0027s mess, really, and they screwed up. Massively because it\u0027s a huge issue and we went to the dean\u0027s office after that because there are like you know two separate offices and they are like yeah yeah well those those courses will be put in so like there are no issue but we are like well there is an issue because because they hadn\u0027t been put in we can\u0027t we we were rejected for the scholarship so yeah."
+    },
+    {
+        "id":  "turn-15",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "08:47",
+        "html":  "So which specific scholarship?"
+    },
+    {
+        "id":  "turn-16",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "08:50",
+        "html":  "Is the Dean\u0027s scholarship. It\u0027s like Dean\u0027s, actually, is it the Dean\u0027s? Yeah, it is the Dean\u0027s scholarship. It\u0027s like from every major, like 10% of students with the highest number of points get it. And it\u0027s like mainly for the GPA. So that\u0027s why mainly for the GPA, but also for like some additional achievements. And as it turned out, I qualify for like the highest, because it ranges from 1,000 Zloty monthly to 600, 1,000 Zloty is like, you know, 200 pounds, which is quite nice. And yeah, I actually qualify for the like highest amount as it turned out, because I asked her to give me the number of points required for that. And it was the same number of points I would have, but yeah, and it\u0027s funny because, you know, when I was like, um, applying for the scholarship, the GPA, like, in that application, because it\u0027s, you know, it\u0027s done in the system, was normal, it was my GPA, and later, after I was rejected, I checked the GPA again, and it was, like, 0.000, even, it was fine before, so, like, I didn\u0027t think it was an issue, because, again, it was fine when I was applying."
+    },
+    {
+        "id":  "turn-17",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "09:58",
+        "html":  "How incompetent?"
+    },
+    {
+        "id":  "turn-18",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "10:01",
+        "html":  "Yeah. I\u0027m sorry. Yeah, but you know, I forgot to mention that because in the first year they failed to put in the main, the main course or like the course, we had to do it again. We had to waste like 2 hours of our lives and stay at university. A few actually, more than a few hours, because like it was a few hours after classes, and you know, I\u0027m not that, I don\u0027t live that close, so we had to stay and, you know, do it again. And this time, I was smart, I did this, you know, I screenshotted it. That I was like putting the password for attendance in. So I was smart because I was sure, you know, that would come up again, like that issue would come up again. And they still haven\u0027t done anything. So now we have to, okay, so I\u0027ve made an appeal already, like with all the proof. No, actually, I have a drop. I will do it today because my mom has to look it over. But basically, you know, but I will send the appeal and they will probably say, oh, we still can\u0027t see them in the system. So then I\u0027ll have to write to other people responsible for it, who, as it turns out, have been absent for quite a while. To put those, you know, grades that we have completed in the system, and maybe then we\u0027ll get the scholarship. But yeah, I am quite sorry, you know, for the people at the bottom of the list, because I\u0027m not sure it will be taken away. I\u0027m not even sure how many people got it, actually. But if they, you know, if we get it, \u003cspan class=\"vocab-mark\" data-vkey=\"definitely\" onclick=\"inspectVocab(\u0027definitely\u0027)\"\u003edefinitely\u003c/span\u003e, if I get it, then someone will probably get cut. And it\u0027s like, it\u0027s very, it will be very annoying. But at the same time, it\u0027s not terrible for them, because if it hadn\u0027t been for that mistake, they wouldn\u0027t have gotten the money at all. So there is that at least, but it will \u003cspan class=\"vocab-mark\" data-vkey=\"definitely\" onclick=\"inspectVocab(\u0027definitely\u0027)\"\u003edefinitely\u003c/span\u003e be very frustrating. But otherwise, this is crazy. Like this university is the definition of a mess. Like last year, I was, when I was the leader president, whatever, I had to literally help the dean\u0027s office, you know, with making, with the making of our plans, because like they, they can\u0027t even group us properly. So for example, in one group, there are 24 people, in the other, there are 12 people. They could have done 12, like, hold on, 18 and then 18, but no, they didn\u0027t. Do we know why now? So that\u0027s, so in some classes, there are 24, in some classes, there are 12 people, and last year, we had different kinds of, different kind of grouping, and it was, some people, well, some groups would overlap, and some classes, and so on, and I kept explaining to the lady that, like, those people, there are some people who have classes, like, two classes at the same time, because there are, like, in overlapping groups or whatever, and she couldn\u0027t get it, and I kept showing her, like, like, this group can\u0027t be here, because, you know, they have other classes at the same time, and she was like, it took her, like, two minutes to \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eunderstand\u003c/span\u003e, and it was her doing, she, like, she did that, so, yeah."
+    },
+    {
+        "id":  "turn-19",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "13:09",
+        "html":  "Crazy."
+    },
+    {
+        "id":  "turn-20",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "13:10",
+        "html":  "Yeah, right. But I think those are like Polish universities. It seems like this is a mess. And honestly, like when I hear we had classes with some professors, I mean, you know, there are technically PhDs, PhDs teach classes as well, I think, in the UK. And they were like definitely not doing a PhD here. It takes like any kind of research. It takes so long to get any kind of money, which is okay, valid, probably, you know, it happens at many universities. But we had classes with a different professor who told us that there was some equipment, very useful, very important for classes. And also their own research. And he said that, well, university, it was quite expensive. It was like £200,000. And he was like, university gave them no money at all. It was like their own effort. And there was like nothing. They didn\u0027t do anything. They didn\u0027t even help them or like give any kind of money. So it was like their own effort or application and so on. And I just keep hearing and hearing it. Some people, some professors, like for our classes, literally had to pay out of their own pockets for some materials. I mean, usually, okay, it\u0027s usually not that bad, but sometimes it is. So it\u0027s absolutely insane."
+    },
+    {
+        "id":  "turn-21",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "14:34",
+        "html":  "Yeah. Is university free in."
+    },
+    {
+        "id":  "turn-22",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "14:37",
+        "html":  "Poland? Yes. So at least there is that because when I see like the price of your universities, like that\u0027s insane. But no, universities are free, fortunately, and you can sometimes get some kind of money for, for example, the Dean scholarship, which every university does. There are some like, there\u0027s the social scholarship, but it\u0027s quite difficult to get. And like disability scholarship, but otherwise, yeah, it is free. So that\u0027s that. No debt. \u003cspan class=\"vocab-mark\" data-vkey=\"unfortunately\" onclick=\"inspectVocab(\u0027unfortunately\u0027)\"\u003eUnfortunately\u003c/span\u003e, because I wouldn\u0027t pay for that."
+    },
+    {
+        "id":  "turn-23",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "15:13",
+        "html":  "Yeah, well, that\u0027s the problem. You\u0027re not paying for it. Well, you know, they\u0027ve got less incentive. To put things right."
+    },
+    {
+        "id":  "turn-24",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "15:20",
+        "html":  "That is true, but they get their money, I think, from the government based on the number of students, which is the most, such a stupid system, because it encourages them to accept so many people who can\u0027t even, like, add fractions, which literally happens. And it\u0027s funny because it\u0027s technically like top three universities in Poland, maybe top five. So what happens, you know, in other places? But yeah, also for this China thing, like I\u0027m so sorry to be talking so much about so much happened, but basically for this China thing, like because we have 10 weeks of classes and five weeks of this term project. And I\u0027ll be missing most of the term project because it happens in January. And I emailed the, what is the equivalent in English? That\u0027s a good question. It\u0027s not Dean, it\u0027s like the person under the Dean and under the, hold on, let me check the name. I don\u0027t even know. I mean, it says vice dean, but that\u0027s not what it is, really. Okay."
+    },
+    {
+        "id":  "turn-25",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "16:31",
+        "html":  "Let\u0027s... Is there one person or a collection of people?"
+    },
+    {
+        "id":  "turn-26",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "16:35",
+        "html":  "I mean, no, it\u0027s one person, but there are a few of them, and they are responsible for, like, different... Things."
+    },
+    {
+        "id":  "turn-27",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "16:42",
+        "html":  "Oh."
+    },
+    {
+        "id":  "turn-28",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "16:42",
+        "html":  "Okay. At the faculty. Faculty."
+    },
+    {
+        "id":  "turn-29",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "16:45",
+        "html":  "Heads. Faculty heads."
+    },
+    {
+        "id":  "turn-30",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "16:47",
+        "html":  "Okay, yes, that might be that, yes, yes. And he\u0027s responsible for, like, students affairs and so on. And I texted him, you know, just to get the feel of how I can, like, complete this subject. And of course, he\u0027s absent until like January, January 11th. So and I will be in China then. So and he\u0027s been absent for quite some time. And of course, the dean\u0027s office doesn\u0027t know anything. So but OK, it\u0027s a good thing that they have good relationships with the professors. So, you know, I came up to her and I was like, well, this is the situation. And she was like, OK, I know that you\u0027re, you know, a solid student, a good student. It\u0027s fine. Like, we\u0027ll figure something out even after you come back. So I was like, okay, so it was worth it. You know, but yeah, crazy, crazy. But I swear to God, if they don\u0027t give me that scholarship, I am transferring to like any other university and I don\u0027t care. Probably to Warsaw, just out of Spind."
+    },
+    {
+        "id":  "turn-31",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "17:49",
+        "html":  "How\u0027s your plans going for China?"
+    },
+    {
+        "id":  "turn-32",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "17:53",
+        "html":  "I mean, do I have, do I have any, I mean, I have plenty, right, but I still have to book the hotel, because I\u0027m trying to, you know, we\u0027ve been trying to book it with this friend who in the end managed to get her tickets, by the way, I might have told you that, but she paid like 200 more."
+    },
+    {
+        "id":  "turn-33",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "18:12",
+        "html":  "That\u0027s okay, for all that fiasco, 200 more is okay."
+    },
+    {
+        "id":  "turn-34",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "18:16",
+        "html":  "We are broke students, so keep that in mind. So that 200 is quite, you know, makes quite a \u003cspan class=\"vocab-mark\" data-vkey=\"difference\" onclick=\"inspectVocab(\u0027difference\u0027)\"\u003edifference\u003c/span\u003e. And by the way, the university now owes me over a thousand because of that. That\u0027s okay. Yeah, so, yeah, hopefully they give it back, actually. I mean, give it back, it\u0027s not even a good word for it, but yeah, so, not terrible, but she was not happy to do it. But now we have to book hotels, and it\u0027s a great shame that, you know, I\u0027m going, I\u0027m flying from, like, to and from Hong Kong because, like, the university actually offers pickup services, but from, you know, mainland airports. Yeah, but they were like twice as expensive. So not that fun. Yeah, and for us for the weekend, we are still thinking. I mean, I\u0027ve been looking, you know, at quite a few cities. I definitely want to visit, I forgot the pronunciation, is it Shenzhen? Shenzhen. Shenzhen, okay. I think that\u0027s it. So it\u0027s very close, so I definitely know how to visit that. And there are actually like 24 hours there. Be."
+    },
+    {
+        "id":  "turn-35",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "19:24",
+        "html":  "Careful with Hong Kong. It\u0027s a bit down in the dumps. It\u0027s a bit down in the dumps at the moment. Just so manage your expectations because of the they\u0027re having some troubles there at the moment. With the Chinese rule and it being ex-British. So it\u0027s a bit of a weird place at the moment."
+    },
+    {
+        "id":  "turn-36",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "19:47",
+        "html":  "Okay, yeah, I will be spending only two days there, like after actually, yeah, two days. So that is fine. I care to visit the mainland mostly. So I will be going to Shenzhen for probably two days for the weekend. And also for the other two days, the other weekend, I\u0027m not quite sure yet. I\u0027ve been looking, you know, at many places, but China is so huge, like everything is so far away. I was so, I mean, I was not, I wasn\u0027t really surprised, but I was, I was surprised that those like great destinations are so far away from each other. So we are still thinking. Yeah, and for Hong Kong, I do have some ideas. But yeah, we\u0027ll see. Yeah, right now I haven\u0027t had the time, but I mean, I haven\u0027t had the time recently, but I will take start, you know, planning more tomorrow when I get the visa, because I am going to pick it up. So then I will focus on that because I\u0027ve been, yeah, I\u0027ve been fighting the university battle and now I can get back, you know, to being excited. But everyone in the family was like, oh my God, this is so cool, you know. So that\u0027s nice."
+    },
+    {
+        "id":  "turn-37",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "20:55",
+        "html":  "I just got back from China 2 days ago."
+    },
+    {
+        "id":  "turn-38",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "20:58",
+        "html":  "Again, where did you go?"
+    },
+    {
+        "id":  "turn-39",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "21:01",
+        "html":  "One. One something in the south, in the southwest. But I got food poisoning, so I had to come back early."
+    },
+    {
+        "id":  "turn-40",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "21:09",
+        "html":  "Oh, no. Yeah. Did you eat from like the booth, the stall?"
+    },
+    {
+        "id":  "turn-41",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "21:14",
+        "html":  "I was eating everything. I don\u0027t know what it was. I was eating insects. I was like, I was like, well, let\u0027s go. Let\u0027s just go. It hasn\u0027t been that bad. It\u0027s just been my stomach. It\u0027s been hurting. And so I started to drive back. So I was like, I\u0027m going to. I\u0027d rather be at home than some random hotel. And yeah, it hasn\u0027t been too bad. I just had a dream that I was in a pizza restaurant with Mike Tyson. Yeah, about an hour ago. But it was great. It was, it was so much easier this time. When I went through immigration, they were, I think because of. Now I\u0027ve got the paperwork. They were just like, yeah, let\u0027s go. They\u0027re very nice. Police everywhere. This time. Oh. Absolutely everywhere. They stopped me five times. They were stopping everybody, Chinese citizens. They had huge queues everywhere. I have no idea why. They had like 500 people queued up. I have no idea what for. I couldn\u0027t work it out. I was like, eh, that\u0027s for later. Yeah, very."
+    },
+    {
+        "id":  "turn-42",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "22:32",
+        "html":  "Interesting. Smuggler season, maybe."
+    },
+    {
+        "id":  "turn-43",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "22:34",
+        "html":  "Smuggler. Yeah, probably are smugglers, to be fair. But yeah, the food was really good. It was so good. I have no regrets. I haven\u0027t eaten in two days now."
+    },
+    {
+        "id":  "turn-44",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "22:46",
+        "html":  "Oh, gosh. Right, that\u0027s trauma."
+    },
+    {
+        "id":  "turn-45",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "22:50",
+        "html":  "I was like, all those insects, I have to try them. I just have to. I don\u0027t think it\u0027s the insects, to be fair. I don\u0027t know. But it was like, have you ever seen Spirited Away?"
+    },
+    {
+        "id":  "turn-46",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:04",
+        "html":  "Spirited Away. No."
+    },
+    {
+        "id":  "turn-47",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "23:06",
+        "html":  "It\u0027s a studio in Ghibli movie. Her parents turn into pigs. And this was me in China. Spirited away, parents, pigs. Yeah, this was absolutely me. In China. Just eating, eating, eating, eating. Yeah, I was like, oh, because it\u0027s so different, right, to Vietnamese food. So I was like, I\u0027ve got to try it all. That\u0027s why I\u0027m here. No Christmas dinner this year. So I\u0027m."
+    },
+    {
+        "id":  "turn-48",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:49",
+        "html":  "Oh, I love that. I mean, it\u0027s a choice, certainly, you know, to eat all of those insects, but it\u0027s an \u003cspan class=\"vocab-mark\" data-vkey=\"experience\" onclick=\"inspectVocab(\u0027experience\u0027)\"\u003eexperience\u003c/span\u003e."
+    },
+    {
+        "id":  "turn-49",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "23:57",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-50",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "23:58",
+        "html":  "It\u0027s."
+    },
+    {
+        "id":  "turn-51",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "23:59",
+        "html":  "Worth it. I\u0027m so sorry. The thing is, I want to go back now. I\u0027m like this, I haven\u0027t eaten in two days, but now I\u0027m starting to get hungry again. I want to go back. But it was great. It was really good. People were, because I went further, people were really shocked to see me. I\u0027ll be, in Vietnam, they\u0027re shocked, but there, they\u0027re like, what\u0027s going on? And I\u0027m like, and I always forget, I walk around, I think I know Chinese. I know no, I know none. Like, none. I go to speak and then my brain is like, there\u0027s nothing where Chinese should be in the file, the folder. There\u0027s nothing. What are you doing? Why don\u0027t you know any Chinese? Why do I think I know Chinese? What\u0027s wrong with."
+    },
+    {
+        "id":  "turn-52",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "24:46",
+        "html":  "Me? I mean, like, it\u0027s a sign for the next language to learn."
+    },
+    {
+        "id":  "turn-53",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "24:50",
+        "html":  "Yeah, yeah, yeah. I\u0027ll, I\u0027ll start studying. But yeah, yeah, it was good. It was good. Besides that, it was fantastic. Very clean, even cleaner. Than before. Really clean."
+    },
+    {
+        "id":  "turn-54",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "25:07",
+        "html":  "Okay, that\u0027s good."
+    },
+    {
+        "id":  "turn-55",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "25:10",
+        "html":  "But Hong Kong is not clean."
+    },
+    {
+        "id":  "turn-56",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "25:13",
+        "html":  "Yeah, so I\u0027ve seen on the like videos and pictures, it\u0027s such a big difference. But yeah, again, like in Hong Kong, I will not be long. I will definitely, you change my mind. I will definitely, you know, place some bets in my account. So I will do that. Yeah, I will have to."
+    },
+    {
+        "id":  "turn-57",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "25:29",
+        "html":  "Check. What made you change your mind?"
+    },
+    {
+        "id":  "turn-58",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "25:32",
+        "html":  "I don\u0027t know. I was like, well, you\u0027re right. Like, I\u0027m in Macau. I\u0027ve never been to a casino or anything of this sort. I have to do it, like, for the experience. And my dad was joking that he will not give me any money for it. And I was like, okay, I\u0027ll just, like, play $10 or something. And he was like, yeah, I will do it as well. So I\u0027m like, okay, let\u0027s do it. When I\u0027m there. Like, he just told me to put, like, to have the boundary, you know, where I cut it off with the next time."
+    },
+    {
+        "id":  "turn-59",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "26:03",
+        "html":  "What you want to do, the first thing is you want to, you want to see about the free food. Okay. So even casinos in London, they do free food and free drinks."
+    },
+    {
+        "id":  "turn-60",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "26:14",
+        "html":  "Okay. Oh."
+    },
+    {
+        "id":  "turn-61",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "26:15",
+        "html":  "Yeah. So I\u0027m not saying they do it, but if they do do it, okay, you want to go to a table with some blackjack or something. And play with some Chinese ladies. Because there\u0027s nothing better than gambling with Chinese ladies. They\u0027re the best. Because they get so angry. When you don\u0027t know the rules, they get so angry and they\u0027re so, um, animated about, um, what you\u0027re doing. And they really talk about, you know, \u003cspan class=\"vocab-mark\" data-vkey=\"communicate\" onclick=\"inspectVocab(\u0027communicate\u0027)\"\u003ecommunicate\u003c/span\u003e, uh, physically with you. And so I highly suggest sitting on the table. They\u0027ll show you how to play the game. Because they want to play faster. Even though they\u0027re retired and they\u0027ve got nothing to do. Except for gamble. They want to play faster. And, yeah, see about the free food. Maybe they give you free drinks. And it\u0027s quite a social thing as well, right? Gambling is quite a social thing. That\u0027s what\u0027s nice about a casino."
+    },
+    {
+        "id":  "turn-62",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "27:07",
+        "html":  "It\u0027s not romantic. Gosh, but am I even old enough? What\u0027s the... Oh."
+    },
+    {
+        "id":  "turn-63",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "27:14",
+        "html":  "Good shout. So I have to just change some batteries on my keyboard. Age limit."
+    },
+    {
+        "id":  "turn-64",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "27:25",
+        "html":  "For 21. No. No, despite an old myth that 40. No. I can\u0027t enter. I\u0027m 20. But I was thinking of going to the US. And, you know, go to New York and, like, sit at the jazz bar or something of the sort. And then I realized I am 20. So I will wait until I\u0027m 21. But gosh, I have just realized that, okay, so 21 and without exception. Okay, I\u0027ll go next. No, it\u0027s terrible because, you know, in Poland at 18, and in Europe basically almost everything is legal and there are some places that have like this weird rule of being able to do certain things at."
+    },
+    {
+        "id":  "turn-65",
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (28:21)",
+        "speaker":  "Louie",
+        "time":  "28:21",
+        "html":  "21. The first time I went to a casino, I was 18. And a co-worker took me. And he was like, Lewis, I\u0027m going to take you to a casino. It wasn\u0027t one in London. It was like in the middle of the Oxford countryside. And so we went there. And yeah, free food, free drinks. And he gambled £9,000 in one spin. He only went for one spin. And he gambled it. And he lost it immediately. And he said, that was my that was my tuition fee for the year."
+    },
+    {
+        "id":  "turn-66",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "29:00",
+        "html":  "Oh, my God. You know, that\u0027s funny enough. That\u0027s why I wanted to say it\u0027s like someone\u0027s tuition fee. Like, it was my tuition fee for that. It was my, like, first fund. Okay. Yeah, that is crazy. Like, okay. Yeah, but unfortunately, I will not be gambling anything as it turns out. Yeah. Okay. I have a year left though. That is fine. I will gamble next year."
+    },
+    {
+        "id":  "turn-67",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:26",
+        "html":  "Maybe you can go to a chicken fight."
+    },
+    {
+        "id":  "turn-68",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "29:31",
+        "html":  "What?"
+    },
+    {
+        "id":  "turn-69",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:33",
+        "html":  "You know, chicken fighting?"
+    },
+    {
+        "id":  "turn-70",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "29:35",
+        "html":  "Chicken fighting?"
+    },
+    {
+        "id":  "turn-71",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:37",
+        "html":  "Yeah, yeah. In China and Vietnam, it\u0027s super famous for, sorry, cock fighting, right? Because that\u0027s what we call, that\u0027s what we call the animal, right? Cock fighting. In China. Super."
+    },
+    {
+        "id":  "turn-72",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "29:51",
+        "html":  "Popular. Oh, my. This is the first time I\u0027ve ever seen it in China, because I see it in Mexico, maybe."
+    },
+    {
+        "id":  "turn-73",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "29:59",
+        "html":  "Oh, yeah, yeah, yeah, in Mexico as well, yeah. In, um, sometimes, actually this happened to me the other day, I was walking down the street and, um, I see a rooster that\u0027s being, like, raised to kill. And I\u0027m like, wow, that is a good-looking rooster. That rooster is really good-looking. It\u0027s got a super long legs. It\u0027s crazy."
+    },
+    {
+        "id":  "turn-74",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "30:24",
+        "html":  "Yeah, change of story, you think? I mean, being embroiled. Okay, yeah, unfortunately. But, okay, I\u0027ll listen to you for some stuff. Okay, so for Macau, like, visiting only. That\u0027s okay. Maybe I\u0027ll at least not, you know, get a gambling addiction."
+    },
+    {
+        "id":  "turn-75",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "30:39",
+        "html":  "But you can still enjoy the resort. I think that\u0027s the main thing."
+    },
+    {
+        "id":  "turn-76",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "30:43",
+        "html":  "Yeah, that is true."
+    },
+    {
+        "id":  "turn-77",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "30:45",
+        "html":  "You know, the area."
+    },
+    {
+        "id":  "turn-78",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "30:47",
+        "html":  "Quite. Yeah, that\u0027s okay. At least I will have my money. Maybe I will spend it on a spa, because like there are those 24-hour spas, so that is... Great. I mean, I\u0027m not sure, you know, anyone will want to visit it with me, but maybe I\u0027ll just visit myself because it\u0027s such a cool thing. I\u0027ve been wanting to do it for so long, like 24-hour spa is so cool."
+    },
+    {
+        "id":  "turn-79",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "31:14",
+        "html":  "Wow, 24-hour spa. Oh, no, sorry, sorry, whoa, whoa, whoa. Let me back up a minute. Jimmy, it\u0027s open 24 hours or... You can pay and go 24 hours."
+    },
+    {
+        "id":  "turn-80",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "31:27",
+        "html":  "I mean, it is open 24."
+    },
+    {
+        "id":  "turn-81",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "31:30",
+        "html":  "Hours. Yeah, yeah, yeah, yeah. That\u0027s normal. That\u0027s normal. Okay, okay. Here, spas is 24 hours. Not a lot of."
+    },
+    {
+        "id":  "turn-82",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "31:36",
+        "html":  "Them. I have never, it\u0027s, yeah, in Asia, right? But it doesn\u0027t really happen in Europe at all. And it\u0027s so cool because there are like, you know, China and Asia are known for like the beauty treatments and definitely going to get something done like you know as a rule in China. You might as well."
+    },
+    {
+        "id":  "turn-83",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "31:55",
+        "html":  "Splurge because you\u0027re going to get your money\u0027s worth. With the beauty things and packages and baths. I was wanting to go and have a bath, but I couldn\u0027t get out the house. I was like, you know, like a beautiful bath with flowers. Kind of stuff."
+    },
+    {
+        "id":  "turn-84",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "32:17",
+        "html":  "Yeah, I\u0027ve seen that there are some, and maybe also I\u0027m thinking, but I will have to check the prices, because I\u0027ll be in Shenzhen, and so \u003cspan class=\"vocab-mark\" data-vkey=\"obviously\" onclick=\"inspectVocab(\u0027obviously\u0027)\"\u003eobviously\u003c/span\u003e like the electronics capital, maybe I\u0027ll get the microphone, I was thinking of buying, because I have to start doing social media, probably, so maybe I\u0027ll get that, but I will have to, you know, check the prices. Also, it\u0027s like weirdly difficult to get those microphones in Poland, like I can only find them on the official website and not even there sometimes. I don\u0027t know why, it\u0027s like usually everything is available, but we\u0027ll see. Yeah."
+    },
+    {
+        "id":  "turn-85",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "32:54",
+        "html":  "Interesting. That\u0027s very interesting. You probably know this, but you can\u0027t take a power bank. They super care about power banks."
+    },
+    {
+        "id":  "turn-86",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "33:03",
+        "html":  "I did not know."
+    },
+    {
+        "id":  "turn-87",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "33:03",
+        "html":  "That. Yeah. They\u0027re like, yeah, they\u0027re like, you got a power bank? That\u0027s the only thing they ask me. Do you have a power bank? Tell us if you have a power bank. I\u0027m like, I have a power bank."
+    },
+    {
+        "id":  "turn-88",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "33:13",
+        "html":  "Okay, why?"
+    },
+    {
+        "id":  "turn-89",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "33:15",
+        "html":  "I have no idea. Power bank. Taking."
+    },
+    {
+        "id":  "turn-90",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "33:23",
+        "html":  "It. I mean, as long as it\u0027s in your carry-on bag. Maximum of two power banks. Oh, actually."
+    },
+    {
+        "id":  "turn-91",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "33:31",
+        "html":  "They."
+    },
+    {
+        "id":  "turn-92",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "33:31",
+        "html":  "Wouldn\u0027t let me take it. Oh, I think I think that depends on the. Where is my power bank? Because there is like some capacity limits. Okay, I don\u0027t know. I don\u0027t know. No, I think mine will be fine. Okay, but I\u0027ll probably not take it. No, I will get one there. I mean, I\u0027ve seen like, you know, in Shenzhen there are like places everywhere where you can charge your phone. So maybe there will be also in some other places."
+    },
+    {
+        "id":  "turn-93",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:14",
+        "html":  "Use a power bank? I have never, ever had to use a power bank."
+    },
+    {
+        "id":  "turn-94",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "34:20",
+        "html":  "Why? What phone do you have?"
+    },
+    {
+        "id":  "turn-95",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:23",
+        "html":  "An iPhone, iPhone."
+    },
+    {
+        "id":  "turn-96",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "34:25",
+        "html":  "15. So do I."
+    },
+    {
+        "id":  "turn-97",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:27",
+        "html":  "Pro Max, well, it lasts, how long I need it?"
+    },
+    {
+        "id":  "turn-98",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "34:34",
+        "html":  "Okay, what is your screen time?"
+    },
+    {
+        "id":  "turn-99",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "34:37",
+        "html":  "Oh, I can\u0027t, I\u0027ll tell you today, because I\u0027ve been not feeling well, so to distract me, I\u0027ve been watching YouTube 24-7. So it\u0027s on 20%, and I\u0027ve been basically on YouTube all day, because I\u0027m you know, we\u0027re not on Preply \u003cspan class=\"asr-fix-pill\" title=\"Automated speech-to-text transcript synced from Krisp AI.\"\u003e✨ Fixed: \"Preply\" (note-taker: \"Preply\")\u003c/span\u003e, I\u0027m just looking at screen time. Battery. I don\u0027t even know how to read this one. So today, five hours. On."
+    },
+    {
+        "id":  "turn-100",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:12",
+        "html":  "YouTube. That\u0027s not all day. I probably, okay, what\u0027s your average or like some other."
+    },
+    {
+        "id":  "turn-101",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:20",
+        "html":  "Where is the screen time?"
+    },
+    {
+        "id":  "turn-102",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:22",
+        "html":  "Or like, overall time, screen time."
+    },
+    {
+        "id":  "turn-103",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:28",
+        "html":  "Here we go, overall screen time. Oh, it\u0027s quite high."
+    },
+    {
+        "id":  "turn-104",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:35",
+        "html":  "What is it?"
+    },
+    {
+        "id":  "turn-105",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:38",
+        "html":  "It\u0027s like eight hours, is that right?"
+    },
+    {
+        "id":  "turn-106",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:40",
+        "html":  "That\u0027s high to you?"
+    },
+    {
+        "id":  "turn-107",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:42",
+        "html":  "Yeah, yeah, that\u0027s really high."
+    },
+    {
+        "id":  "turn-108",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:44",
+        "html":  "Do you know what mine is?"
+    },
+    {
+        "id":  "turn-109",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:47",
+        "html":  "Please tell me."
+    },
+    {
+        "id":  "turn-110",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "35:48",
+        "html":  "It\u0027s 31. Hours, the total one, right? The total screen time."
+    },
+    {
+        "id":  "turn-111",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "35:58",
+        "html":  "No, daily, daily."
+    },
+    {
+        "id":  "turn-112",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "36:01",
+        "html":  "Ah, okay, okay. No, okay, so average or, no, I\u0027m not sure what screen time you are referring to right now. Because like, average."
+    },
+    {
+        "id":  "turn-113",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "36:11",
+        "html":  "Daily. Daily average."
+    },
+    {
+        "id":  "turn-114",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "36:13",
+        "html":  "Oh, that\u0027s, that\u0027s quite a bit. Okay. But usually I have eight hours as well, but this week, I\u0027m not sure why even, actually I had only family gathering, so I only have like five hours, but it\u0027s usually like nine."
+    },
+    {
+        "id":  "turn-115",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "36:28",
+        "html":  "Mine\u0027s sky high because I\u0027ve been on since I got, I can\u0027t even say, since I got sick. It\u0027s gone up."
+    },
+    {
+        "id":  "turn-116",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "36:38",
+        "html":  "Oh, actually, no, it\u0027s not. Okay, now it\u0027s jumped because I think it didn\u0027t account for TikTok that I deleted and now I brought it back. Okay, would you like to know what my daily average is now? Okay, that makes more sense. It\u0027s 11 hours. It\u0027s like with doing all of this stuff and it\u0027s like for total weekly. I mean, actually for this week, it\u0027s 76 hours."
+    },
+    {
+        "id":  "turn-117",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "37:04",
+        "html":  "What? That\u0027s."
+    },
+    {
+        "id":  "turn-118",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "37:06",
+        "html":  "Crazy. The whole week. Okay, I know where my time is now. Like, there are 29 hours on TikTok. 14 hours on what the heck? Is this? I don\u0027t know what that is. 7 hours HBO Max, 7 hours books, Prime Video 3 hours, only 3 hours. I\u0027ve rewatched that movie for a few times. Yeah."
+    },
+    {
+        "id":  "turn-119",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "37:33",
+        "html":  "So, um, well, this is a bit hard for me because I use, um, an illegal YouTube. So my YouTube is mixed in with my, uh, studying."
+    },
+    {
+        "id":  "turn-120",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "37:45",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-121",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "37:47",
+        "html":  "So it\u0027s not, it\u0027s not that I actually use, uh, YouTube to study. It\u0027s just, I packaged it into the same app to save space. So it\u0027s two apps that combine, well, four apps that combine. So I think that\u0027s why it looks for me, my YouTube is high. But I use my phone more like a radio. I just put on stand-up comedy. All the time."
+    },
+    {
+        "id":  "turn-122",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "38:08",
+        "html":  "Okay, right. Well, I can\u0027t relate. I watch TikTok and those, you know, short form videos that are terrible for your brain and attention span."
+    },
+    {
+        "id":  "turn-123",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "38:18",
+        "html":  "Yeah. What are you watching? What\u0027s your favorite TikToker at the moment?"
+    },
+    {
+        "id":  "turn-124",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "38:24",
+        "html":  "I mean, no, I mostly watch edits from movies. So mostly like I\u0027ve been watching, I\u0027ve watched, oh, I love that movie, Project Hail Mary. Yeah, yeah. Have you seen it? I loved it. I loved it. I read the book as well. And I mean, actually, I usually prefer books, but this time, I don\u0027t know, like the movie, I think they portrayed the \u003cspan class=\"vocab-mark\" data-vkey=\"relationship\" onclick=\"inspectVocab(\u0027relationship\u0027)\"\u003erelationship\u003c/span\u003e like much better. And also Dune edits, I still have to watch Avengers Doomsday."
+    },
+    {
+        "id":  "turn-125",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "39:02",
+        "html":  "So when you mean, have you seen Dune the movie?"
+    },
+    {
+        "id":  "turn-126",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "39:06",
+        "html":  "Yes."
+    },
+    {
+        "id":  "turn-127",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "39:07",
+        "html":  "You\u0027ve seen the new Dune movie?"
+    },
+    {
+        "id":  "turn-128",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "39:09",
+        "html":  "Yes, of course."
+    },
+    {
+        "id":  "turn-129",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (39:11)",
+        "speaker":  "Louie",
+        "time":  "39:11",
+        "html":  "Oh, okay, okay. You went to the cinema, or did you watch it."
+    },
+    {
+        "id":  "turn-130",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "39:14",
+        "html":  "At home? No, cinema."
+    },
+    {
+        "id":  "turn-131",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "39:16",
+        "html":  "Okay, okay, okay. I was thinking, I know people that they just watch, like, TikTok videos of movies."
+    },
+    {
+        "id":  "turn-132",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "39:24",
+        "html":  "Oh, no. I mean, no, yes, I watch edits, but that\u0027s after I watch the movie in order, you know, to get spoiled. So, yeah, I absolutely loved Tune, even though it was like the, I think, the worst out of all three. And very different from the books, because I\u0027ve read the books as well. I mean, most of them are actually some of them not written most. And also Harry Potter, the new one. It was so cool. Yeah, I mean, you know, people were so negative about it, and I absolutely loved it. I mean, it was very, it was much more similar to the book, obviously, because they have more time. And I really like that they showed Harry\u0027s, like, true personality. I think that was great. But I don\u0027t know what it is, but all those actors have very... Plain faces. I mean, they\u0027re like not plain, sorry, not plain because they are not ugly or anything, but they\u0027re all, they look like plastic. I don\u0027t know why, like even children look like plastic, like Ron looks like plastic."
+    },
+    {
+        "id":  "turn-133",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "40:30",
+        "html":  "I know one. Because for the first movie, they hired theater actors. This movie, they\u0027ve hired TV actors. So it\u0027s, it\u0027s more, in the first one, look at Snape. Snape\u0027s like this. Right? He\u0027s like, and the new Snape is you know, who cares so much just about the face."
+    },
+    {
+        "id":  "turn-134",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "40:54",
+        "html":  "Yeah, I mean, Snape is cool. I mean, I actually don\u0027t dislike the casting, even though the choice is quite interesting, but I don\u0027t dislike it. But the natural expressions are quite, they seem kind of forced, a tiny bit. I mean, definitely the original was much better in this case, but overall, I absolutely love it. And actually, people, you know, were like, oh, there is no magic of the of the first movies but you were a child when they came out you were an adult now no i\u0027m joking about that but i feel it."
+    },
+    {
+        "id":  "turn-135",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "41:27",
+        "html":  "So I didn\u0027t really, the movies are okay. Most of the movies I didn\u0027t like. You know, I mean, it\u0027s Harry Potter and it\u0027s an adaptation, but when I watched every single one except for The Prisoner of Azkaban, right? Azkaban, Azkaban, yeah. And when I watched them all, I was like, eh. But here, I think they have time to grow each character, because like you said, they\u0027ve got more time. So you can\u0027t burn your character out with so much, whereas in the movies, they\u0027re so like, oh, this is the summary of the character now, because they\u0027re only going to get two minutes worth of screen time in six."
+    },
+    {
+        "id":  "turn-136",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "42:08",
+        "html":  "Movies. Yeah, that\u0027s so true. So that\u0027s much better. And actually, those characters have personality. I mean, you know, they showed much more. Like, for example, I haven\u0027t read all the books, but like the Hermione thing, like where she was, you know, so uncertain and so on. And it was so cool to see because in the movie, she seemed to be so confident, like not at all what she is actually in the books as far as I know. So yeah, that was very cool. I actually really, really liked it. And I love the casting, most of it at least. I mean, I don\u0027t really like Ron, that is quite weird, but yeah, it\u0027s fine. It\u0027s not terrible. Okay, I don\u0027t love it. I don\u0027t dislike."
+    },
+    {
+        "id":  "turn-137",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "42:46",
+        "html":  "Yeah, I think Amani, she clearly has a better character arc right like it\u0027s already being set up and yeah, Ron Weasley, he yeah, whatever. But yeah, everyone is way more interesting, even a character I do not like, Draco Malfoy, Draco Malfoy. Okay. He\u0027s quite interesting. I love Dumbledore. Most people, well, YouTube seems not to like him, but I love the actor. I think he\u0027s a terrific actor, and I think we\u0027re going to get big things from it."
+    },
+    {
+        "id":  "turn-138",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "43:23",
+        "html":  "Yeah, yeah, I like him as well. What do you think about Snape?"
+    },
+    {
+        "id":  "turn-139",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "43:29",
+        "html":  "He hasn\u0027t done anything yet. I don\u0027t, you know, the big thing is, oh, he\u0027s black, he\u0027s black. I\u0027m like, well, let\u0027s see if he can deliver a performance, you know. I don\u0027t really care. Like, the movie\u0027s the movie, right? The movie is the encapsulation of Harry Potter, right? And in my mind. And so why would you want the same thing? I\u0027ve only seen the, the default position of Harry Potter, right? The safest bet. Show me something now, you know, I don\u0027t want to watch the same thing dragged out for 30 hours."
+    },
+    {
+        "id":  "turn-140",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "44:11",
+        "html":  "That\u0027s true."
+    },
+    {
+        "id":  "turn-141",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "44:12",
+        "html":  "I love the dad. The dad I thought was great."
+    },
+    {
+        "id":  "turn-142",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "44:17",
+        "html":  "What was their name?"
+    },
+    {
+        "id":  "turn-143",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "44:23",
+        "html":  "The Dudleys?"
+    },
+    {
+        "id":  "turn-144",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "44:24",
+        "html":  "Yes, yes, Dudley. I forgot the name. Yeah, yeah, I loved it That was amazing. The fight scene was so cool."
+    },
+    {
+        "id":  "turn-145",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "44:32",
+        "html":  "Yeah, yeah. It\u0027s just, I think some people online, again, it\u0027s YouTube, right? Or social media, so it\u0027s attention. It\u0027s not really probably how people feel. It\u0027s just like, let me make noise because this thing is getting a lot of traction. I might as well jump on the bandwagon. But, yeah, I actually have, I like the production quality."
+    },
+    {
+        "id":  "turn-146",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "44:59",
+        "html":  "I."
+    },
+    {
+        "id":  "turn-147",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "45:00",
+        "html":  "Quite like it. But it just reminds me that I don\u0027t think Harry Potter is that good. Like, when I read them, I\u0027m a bit too old for Harry Potter. I\u0027m still a kid, but I read them at the time. But I read them for my younger brothers. And at the time, I was like, the Matrix has just come out. What are we doing with Harry Potter? We live in a world where we just go exposed to the Matrix. Yeah, so, this is better because they\u0027re going to put the I love HBO, I think HBO is absolutely fantastic. And they\u0027re definitely putting that, their spin on things. So no problems there. I love HBO. Most of my favorite TV shows are made by HBO. So I have great faith going forward even their bad TV shows are in my top 20 TV shows."
+    },
+    {
+        "id":  "turn-148",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "45:58",
+        "html":  "Okay, yeah, they have great ones. For example, in comparison to Netflix and so on, usually they are much better. So yeah, I was very excited for it. I thought I wouldn\u0027t like it as much, but yeah, again, like, it\u0027s great and I\u0027m so happy they actually did it. And, you know, many people actually love it, like, on TikTok, I see many people who switched, again, from being haters to, like, being, you know, to loving it. And it\u0027s so fun to see, and everyone is like, oh, I came in a hater and, you know, came out actually enjoying it and feeling the magic."
+    },
+    {
+        "id":  "turn-149",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "46:32",
+        "html":  "What TV show, what TV show is, or brand is similar in this regard? I feel like because, because of the target audience of this brand, they were children when it came out. So they haven\u0027t really had another brand that\u0027s been adapted. In their lifetime star wars was already adapted in the generation\u0027s lifetime."
+    },
+    {
+        "id":  "turn-150",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "46:58",
+        "html":  "Yeah i think like it\u0027s quite exceptional harry potter like and it\u0027s all you know \u003cspan class=\"vocab-mark\" data-vkey=\"culture\" onclick=\"inspectVocab(\u0027culture\u0027)\"\u003eculture\u003c/span\u003e and so on so it\u0027s it\u0027s quite interesting to see but yeah again very cool but i\u0027m actually quite mad that they you know do episodes weekly that they release them weekly because like i think that i mean to me like it\u0027s the kind of this specific thing is the kind of thing that you like sit and watch you know in one go even if though it\u0027s a."
+    },
+    {
+        "id":  "turn-151",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "47:24",
+        "html":  "Series No, disagree. No, because it\u0027s HBO. So remember how Game of Thrones, would come out and it would be the talk of the town. So as they have as they have greater ability to change the story, right? Like different Snape, different all this, then when the weeks go on and they keep you waiting over like two or three years, and they trick you, like this is my assumption, right? They\u0027re going to trick you. You think it\u0027s going to go one way, but they\u0027re going to, they have to, right? To, suspend your expectations or what you think is going to happen. And so they\u0027re going to build like a an audience behavior of you don\u0027t quite know, you know what should happen, but you don\u0027t know quite if it\u0027s actually going to happen. I guess it\u0027s their \u003cspan class=\"vocab-mark\" data-vkey=\"strategy\" onclick=\"inspectVocab(\u0027strategy\u0027)\"\u003estrategy\u003c/span\u003e. And then doing it weekly gets people talking about it."
+    },
+    {
+        "id":  "turn-152",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "48:22",
+        "html":  "Right. Yeah, that is true. People definitely like analyze like episode by episode, but still like I would love to. This is one specific series that I would, a TV show that I would absolutely love to watch in, you know, one and I have to wait. It\u0027s terrible. Well, it was, yeah, it was fun. And also, I\u0027ve heard that in the UK there is supposed to be another like Harry Potter. Theme park or something of the sort like I mean you have you have Warner Bros right but I think there\u0027s supposed to be something bigger."
+    },
+    {
+        "id":  "turn-153",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "49:01",
+        "html":  "They\u0027re building it kind of near Oxford yeah Universal."
+    },
+    {
+        "id":  "turn-154",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "49:05",
+        "html":  "Yeah yeah Oh gosh, I would Oh, is it? I can\u0027t wait because at least like tickets will be cheaper than, you know, to the US because in the US there is, there is one also a huge one in Florida, is it? There is also one in LA, but I think the Florida one is much bigger and I would love to go so much, but it\u0027s like the flights and the tickets and when I started like looking at the prices of it, it was like, okay, I\u0027ll wait a few years and then I will go. But yeah, maybe the tickets will be the plane tickets will be cheaper so I can\u0027t wait for them to build it but probably by that time I will be an adult."
+    },
+    {
+        "id":  "turn-155",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "49:41",
+        "html":  "Are you going to go to Disneyland? Grey hair. In Hong Kong?"
+    },
+    {
+        "id":  "turn-156",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "49:46",
+        "html":  "I\u0027m thinking of it. I mean, I don\u0027t exactly love Disney or like those, those vibes. I think I would like Harry Potter and this kind of thing much more. So we are considering it, but I\u0027m not really, I don\u0027t really much care to go. I think like the only Disney, I haven\u0027t, I don\u0027t even really want to go to the one in Paris. I think the Hong Kong one is a bit bigger, but I want, if anything, I want to go to the one in Florida. Means it\u0027s much, much, much bigger and better. I\u0027ll think about it. The tickets are still available, so unlike, you know, the Warner Bros. Tickets, because last year when I went, I started planning and I bought everything for the trip a month before, and then I realized, oh, there\u0027s the Warner Bros. Studio I wanted to visit, everything was sold out. So, unfortunately."
+    },
+    {
+        "id":  "turn-157",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:38",
+        "html":  "I\u0027ve been to a Universal World before in Japan. To see, Nintendo Land."
+    },
+    {
+        "id":  "turn-158",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "50:50",
+        "html":  "It was fun."
+    },
+    {
+        "id":  "turn-159",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "50:51",
+        "html":  "For me, yeah. I love Nintendo. Oh my gosh. Yeah, too much. That\u0027s a separate story. So the next Harry Potter is out next week, right?"
+    },
+    {
+        "id":  "turn-160",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "51:04",
+        "html":  "Yes, on the 4th. And now I\u0027m going on the 5th, so at least I will be able to watch that. Oh, no, actually, maybe I\u0027ll just save it and I\u0027ll watch it during the flight, which is nine hours. Oh."
+    },
+    {
+        "id":  "turn-161",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "51:17",
+        "html":  "God. What is your flight TV going to be? What are you going to put on for your flight?"
+    },
+    {
+        "id":  "turn-162",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "51:24",
+        "html":  "I mean, I mean, actually, I just realized that there are there screens there? Yeah, but."
+    },
+    {
+        "id":  "turn-163",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "51:31",
+        "html":  "Not for you. I\u0027m joking."
+    },
+    {
+        "id":  "turn-164",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "51:33",
+        "html":  "For me, right. No, but for example, there are some airlines who even in economy have screens, like the Polish airline. But I don\u0027t think that\u0027s the airline. I probably won\u0027t. But I\u0027ll definitely do the Harry Potter episode. I\u0027m watching right now. I\u0027m probably finish it today, actually. Never mind. Because there is this Polish series that came out based on this, based on a crime. Yeah, and it\u0027s six episodes, so I\u0027ll finish it today. It\u0027s quite cool, but it reminds me of Poland. I\u0027m grateful to, you know, never have experienced. Let\u0027s see. I will definitely rewatch Project Hail Mary. It\u0027s great. I love it. I don\u0027t know why, but the song, like the soundtrack is amazing. I love it. Maybe if I get Dune. But I don\u0027t think, no, I mean, maybe I\u0027ll get it illegally, but you know, usually on those websites it\u0027s recorded from the theater, so I don\u0027t really want it from the cinema, so I don\u0027t really want to do that, but if I get it, then I\u0027ll do that. And also I\u0027ll take melatonin, maybe I will sleep, so."
+    },
+    {
+        "id":  "turn-165",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "52:47",
+        "html":  "What about Severance, the TV show? Have you seen that yet?"
+    },
+    {
+        "id":  "turn-166",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "52:51",
+        "html":  "No, but I\u0027ve heard the name. It\u0027s amazing."
+    },
+    {
+        "id":  "turn-167",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "52:54",
+        "html":  "If I could watch it on a plane, I would. I watch it at home, but it\u0027s 3, 2, or 3, 2 seasons are out. So it could definitely cover you the way there and the way back. And it\u0027s so good."
+    },
+    {
+        "id":  "turn-168",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "53:07",
+        "html":  "It\u0027s amazing."
+    },
+    {
+        "id":  "turn-169",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "53:11",
+        "html":  "My sister was like, you\u0027ve got to watch it, you\u0027ve got to watch it. I was like, ah, yeah, whatever. And then one day I watched one, not, I watched the whole season in one go."
+    },
+    {
+        "id":  "turn-170",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "53:20",
+        "html":  "Okay, yeah, it sounds quite interesting. It\u0027s on Apple TV, so maybe I\u0027ll do that. Okay, I\u0027ll check it out definitely. Have you seen, um, Foundation?"
+    },
+    {
+        "id":  "turn-171",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "53:31",
+        "html":  "No."
+    },
+    {
+        "id":  "turn-172",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "53:32",
+        "html":  "Okay, because it\u0027s, I\u0027ve only watched, it\u0027s on Apple TV, I think it\u0027s their original show. I\u0027ve only seen the first, or maybe the first two seasons. I still have to watch the next one, but it\u0027s quite interesting, actually. It\u0027s, um, I think. Quite unlike many others. Gosh, it\u0027s been so long."
+    },
+    {
+        "id":  "turn-173",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "53:56",
+        "html":  "Is it a solid, like, recommendation? Are you like, yeah, this is good?"
+    },
+    {
+        "id":  "turn-174",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "54:04",
+        "html":  "I liked it. So that\u0027s what I can tell you. I\u0027m not, you know, I try. If I like something, even though it\u0027s not good, I\u0027ll simply say that, because I can\u0027t really judge. I\u0027m not a good judge of such things, but I enjoyed it. It\u0027s fun. Okay. Okay. Yeah. What you will. Try a few episodes, maybe."
+    },
+    {
+        "id":  "turn-175",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "54:28",
+        "html":  "Yeah, I\u0027ll download one. Where is it? Where is it? Foundation 2001. How many seasons?"
+    },
+    {
+        "id":  "turn-176",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "54:35",
+        "html":  "I think there are three right now. But actually, yeah, I haven\u0027t seen one. I kind of forgot about its existence, and I just remember now."
+    },
+    {
+        "id":  "turn-177",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "54:54",
+        "html":  "The Empress piece with the audio."
+    },
+    {
+        "id":  "turn-178",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "54:56",
+        "html":  "Description. Yeah, three seasons. I haven\u0027t seen the third."
+    },
+    {
+        "id":  "turn-179",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "55:03",
+        "html":  "Yeah, I\u0027ll watch the episodes of that. I need something to watch because I\u0027m watching too much stand-up comedy. Now I can\u0027t laugh. It\u0027s really bad. China was great, though. China was."
+    },
+    {
+        "id":  "turn-180",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "55:20",
+        "html":  "Really good. Yeah, it was so cool. I\u0027m really curious, you know. And definitely after that, I\u0027ll actually get back to, I mean, get back to, I haven\u0027t even started, like, learning Chinese. So, like, looking back, I should have started probably a month. Ago but okay that\u0027s okay i will you know english no actually google translate will have to do or like some other app that i will \u003cspan class=\"vocab-mark\" data-vkey=\"figure-out\" onclick=\"inspectVocab(\u0027figure-out\u0027)\"\u003efigure out\u003c/span\u003e and yeah but i\u0027m really curious how it\u0027s going to you know be solved with my um subject at university but it\u0027s actually not my issue like i at this point i do not care i do not care like next year i will have my last attempt i mean last attempt like first and last attempt at transferring to American universities. So hopefully that will \u003cspan class=\"vocab-mark\" data-vkey=\"work-out\" onclick=\"inspectVocab(\u0027work-out\u0027)\"\u003ework out\u003c/span\u003e. I do not think so because like I\u0027ve seen the acceptance rates, but yes, because this university will drive me crazy and I do not want to be associated with it."
+    },
+    {
+        "id":  "turn-181",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:19",
+        "html":  "But you fly on the fourth, that means, do I."
+    },
+    {
+        "id":  "turn-182",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:23",
+        "html":  "See? Fifth."
+    },
+    {
+        "id":  "turn-183",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:24",
+        "html":  "On the fifth, okay."
+    },
+    {
+        "id":  "turn-184",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:28",
+        "html":  "And I\u0027m flying, yeah."
+    },
+    {
+        "id":  "turn-185",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:30",
+        "html":  "Go again. Are you packed? Are you still packed early?"
+    },
+    {
+        "id":  "turn-186",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:33",
+        "html":  "So."
+    },
+    {
+        "id":  "turn-187",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:34",
+        "html":  "Many people would be packed by now."
+    },
+    {
+        "id":  "turn-188",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:36",
+        "html":  "That is insane."
+    },
+    {
+        "id":  "turn-189",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:38",
+        "html":  "Yeah, that is crazy, right?"
+    },
+    {
+        "id":  "turn-190",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:40",
+        "html":  "Like, I need my clothes that I will be wearing, so why would I pack them? No, I will be packing probably, you know, in panic the day, no, I\u0027m joking, like, I\u0027ll do it the evening before."
+    },
+    {
+        "id":  "turn-191",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "56:50",
+        "html":  "Are you sure?"
+    },
+    {
+        "id":  "turn-192",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "56:53",
+        "html":  "Okay, there is so much stuff I still like, so many cosmetics I still have to buy. Fortunately, I\u0027ve heard that, you know, it\u0027s very difficult to get good deodorant, so I\u0027ll, you know, get that. Just in case, because it\u0027s supposed to be hot, you know?"
+    },
+    {
+        "id":  "turn-193",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (57:08)",
+        "speaker":  "Louie",
+        "time":  "57:08",
+        "html":  "Yeah, that\u0027s true. Yeah."
+    },
+    {
+        "id":  "turn-194",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "57:09",
+        "html":  "That\u0027s true. Oh, okay."
+    },
+    {
+        "id":  "turn-195",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "57:10",
+        "html":  "Theatred in Asia. Yeah."
+    },
+    {
+        "id":  "turn-196",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "57:12",
+        "html":  "Gosh, no, okay, I mean, I get that they have great genes when it comes to that, so I\u0027m jealous, but yeah, I\u0027ll get that and some other cosmetics, but yeah, probably I will pack like days."
+    },
+    {
+        "id":  "turn-197",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "57:21",
+        "html":  "Before. Are you smelly? They\u0027re going to be like, oh."
+    },
+    {
+        "id":  "turn-198",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "57:24",
+        "html":  "Who\u0027s this person? Yeah, I don\u0027t want them to be like that, precisely, especially as, since it\u0027s like the destination we are actually going to spend the most time in is not very... Popular with tourists is not very popular then probably we are going to be like tourist attractions and i can\u0027t wait i can\u0027t."
+    },
+    {
+        "id":  "turn-199",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "57:44",
+        "html":  "Wait for that to happen to you and uh it\u0027d be great if you could have gambled you might be able to gamble uh they might just take you in they might just be like ah whatever Look at that."
+    },
+    {
+        "id":  "turn-200",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "57:58",
+        "html":  "Yeah, same, maybe, you know, I\u0027ll like churn some security guards. We\u0027ll see. No, I\u0027m joking. That is quite risky in China. So I\u0027m not doing that."
+    },
+    {
+        "id":  "turn-201",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "58:09",
+        "html":  "But children are the funniest. Children are going to react the best to you. You know, like, I\u0027ll be like, you know, sitting somewhere and the, a baby will just be looking from across the park, across the road. He\u0027ll just be looking at me like this. He\u0027s like 20 meters away. And he\u0027s just like, like, chill out, man. Chill out. I know he\u0027s an iPad."
+    },
+    {
+        "id":  "turn-202",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "58:36",
+        "html":  "Right, I mean, like, they probably have seen some other, you know, people of other, like, races or ethnicities on their, on the internet, maybe, probably."
+    },
+    {
+        "id":  "turn-203",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "58:45",
+        "html":  "It\u0027s just crazy, right? It\u0027s just absolutely crazy. And, um, I went into a shop the other day and the kid was standing on, like a baby, was standing, like, he must have been like 2 years old, standing on, like, the, the counter where you pay. And, uh, he didn\u0027t see me come in. He didn\u0027t see me come in, but he saw me go, you know, when I came to pay, and he was like, whoa, whoa. And then I started speaking to him Vietnamese, and then his mom was like, speak, speak to him, speak to him. He was so scared."
+    },
+    {
+        "id":  "turn-204",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "59:18",
+        "html":  "So funny. It\u0027s also so different. I mean, even if, like, in public, I mean, okay, here, for example, foreigners are not very common exactly where I live, but still, like, people don\u0027t, or in Europe even, like, actually people don\u0027t do it as much. I mean, they will definitely stare, but those reactions are kind of funny."
+    },
+    {
+        "id":  "turn-205",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "59:39",
+        "html":  "The best place in the world for this reaction is 100% the Caribbean. And it\u0027s because the children daydream too much. Okay, so this is, so picture this. You\u0027re in the middle of the Caribbean, right? You\u0027re not near the beach. You\u0027re like down a country road and you\u0027re a kid. And you\u0027re walking back from school. It\u0027s really hot. And you don\u0027t have a mobile phone on you. And you\u0027re just daydreaming about, I don\u0027t know, becoming this or moving to another country. And all of a sudden, from coming down the other side of the road, it\u0027s Louis, right? And they freak out. Kids, they will start doing push-ups, right? They\u0027ll start doing push-ups. And I\u0027m like, why are you doing push-ups? And they\u0027re like, because you\u0027re a cricket scout. And so what they do is just their imagination, the thing that they dream about, and then they see a foreigner, right, in this area. And it like populates, they think it\u0027s happening. Or yeah, so they tried to show me their strong because they think I\u0027m going to, I\u0027ve come all the way here just to scout him for cricket. It\u0027s so funny."
+    },
+    {
+        "id":  "turn-206",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "60:53",
+        "html":  "No. They were like, they must be so disappointed."
+    },
+    {
+        "id":  "turn-207",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "60:57",
+        "html":  "Children, they take me to their houses to meet their family. You know, I\u0027m going for a walk and they\u0027re like, no, come to our house, come and have dinner. And I get there and the mom\u0027s like, yeah, have dinner with us. I\u0027m like, oh, you don\u0027t want to have dinner. Yeah, yeah. The Caribbean, they freak out more."
+    },
+    {
+        "id":  "turn-208",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "61:16",
+        "html":  "They freak out. That\u0027s very interesting, actually. I\u0027ve never, you know, it\u0027s a very popular, like, tourist destination, so."
+    },
+    {
+        "id":  "turn-209",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "61:23",
+        "html":  "No, no, no, no, no. No, not on my island."
+    },
+    {
+        "id":  "turn-210",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "61:26",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-211",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "61:27",
+        "html":  "It\u0027s popular, but not with normal tourists."
+    },
+    {
+        "id":  "turn-212",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "61:31",
+        "html":  "Okay. Right?"
+    },
+    {
+        "id":  "turn-213",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "61:32",
+        "html":  "The type of tourist that goes there is super, like, adventure traveler."
+    },
+    {
+        "id":  "turn-214",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "61:39",
+        "html":  "Ah."
+    },
+    {
+        "id":  "turn-215",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "61:39",
+        "html":  "Okay, right. They\u0027re, like, seasoned. They don\u0027t really do the same things. They probably, do you know what I mean? They don\u0027t have that atmosphere about them. You know, like a normal tourist."
+    },
+    {
+        "id":  "turn-216",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "61:49",
+        "html":  "Mm-hmm."
+    },
+    {
+        "id":  "turn-217",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "61:50",
+        "html":  "Yeah, yeah, yeah. Yeah, so they, when they meet someone who\u0027s, I would say, nicer, they freak out absolutely. Yeah."
+    },
+    {
+        "id":  "turn-218",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "62:00",
+        "html":  "Yeah. Okay, but that must be like some fun to see. Oh, yeah, I\u0027m very curious about those reactions. What we will get then, definitely. I mean, even though, even from like probably the students of the university, I don\u0027t think like foreigners, you know, are very common there. I mean, they do have some program, actually. Ah, hold on. They are, though. Students not on winter break. I\u0027ve just realized that they might be. That\u0027s why those programs happen, because they have, you know, some dorms available. Oh, no. Well, the university will be empty. Hold on, I have to Google that. Let\u0027s see. Actually, it\u0027s closed."
+    },
+    {
+        "id":  "turn-219",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "62:38",
+        "html":  "No, no, it\u0027s not Chinese New Year, is it? But yeah, or maybe, ooh. Maybe they\u0027re starting to go home. No, that can\u0027t be right."
+    },
+    {
+        "id":  "turn-220",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "62:47",
+        "html":  "No, but maybe the winter break. But, you know, we have, for example, the winter break is at a different time than any other holidays. It just simply is. I mean, actually, not, you know, not at university, but in high schools, but at university, we have some, we have short winter break also. Except for Christmas, Christmas time we have it in February. And yeah, it\u0027s just random. I mean, it\u0027s not random, it\u0027s after like mid-exam, midterms."
+    },
+    {
+        "id":  "turn-221",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "63:17",
+        "html":  "You might be okay. The result I got back is it\u0027s more for Chinese New Year than winter break. So mid-January."
+    },
+    {
+        "id":  "turn-222",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "63:24",
+        "html":  "Okay. Okay, but my, oh, Claude is checking. No, actually, you\u0027re right. Ah, because, yeah, yeah, okay. So, no, that\u0027s not the case. The exams they have run. Ah, it will be during the exam time. Ooh, I got one time. Not fun. I have finished all of my exams on almost all, every single one. So that\u0027s just cool. Yeah, and I got a five in statistics, which makes me very happy. Just like it has the most points. It\u0027s just thank you. Just a fun fact, but I\u0027m glad because like it, you know, in Poland, like especially in Poland, highest GPA, the most money. So what\u0027s the difference?"
+    },
+    {
+        "id":  "turn-223",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "64:12",
+        "html":  "Put it like everybody\u0027s today. The highest GPA, highest money. That\u0027s it. That\u0027s it. That\u0027s the strategy. I like it."
+    },
+    {
+        "id":  "turn-224",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "64:17",
+        "html":  "Yeah. Yeah. Precisely. I mean, it\u0027s like, and even though like right now I have been, I haven\u0027t been like overly focused on the GPA. It\u0027s just like a side effect of not studying because like the tests or exams are so easy that you even don\u0027t, you don\u0027t even have to study. But yeah, I have started like doing this additional research with a professor, which is so cool because like it\u0027s so rare to get those kind of opportunities. I\u0027ve been trying to do some kind of research, you know, even in a high school, but it\u0027s absolutely like non-existent. So something that I\u0027ve been always jealous of, I mean, not now, not anymore, like what I used to be, is that in the UK, you can sometimes, you know, shadow doctors. And when you, like, when you are trying to get into university to medical school, it\u0027s like, it\u0027s almost expected as far as I know to have some, you know, shadowing done. In Poland, that\u0027s just illegal on so many levels."
+    },
+    {
+        "id":  "turn-225",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "65:12",
+        "html":  "Oh, wow. Yeah, it\u0027s for all professions."
+    },
+    {
+        "id":  "turn-226",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "65:16",
+        "html":  "To shadow them. Okay. Okay. It doesn\u0027t happen at all. I mean, it breaks, like, one rule after another, so that would be, like, very illegal. Yeah, that\u0027s so fun. But, yeah, so that\u0027s cool. And I\u0027m trying to get into another lab as well. But for skin related research. But yeah, that will have to wait. Until after my trip. Fortunately, my like the whole February is off because there are exams and I don\u0027t have any exams. So I\u0027ll have some time."
+    },
+    {
+        "id":  "turn-227",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "65:49",
+        "html":  "Make sure you take some antibiotics with you. And."
+    },
+    {
+        "id":  "turn-228",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "65:52",
+        "html":  "Oh, right."
+    },
+    {
+        "id":  "turn-229",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "65:54",
+        "html":  "And just have it just in case you start being a bit."
+    },
+    {
+        "id":  "turn-230",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "65:57",
+        "html":  "Yeah, I forgot about that, actually. I\u0027ll write it down. And to buy. Yeah, I\u0027ve just got my, is it hepatitis A? Vaccine, because it\u0027s recommended. I\u0027m curious. I mean, there is technically one more illness that I would rather, I would like to be vaccinated for. Unfortunately, I am not very willing to pay for it because it\u0027s quite expensive, so I will just, you know, it will be fine, I\u0027m sure. It\u0027s the one that\u0027s spread by mosquitoes. What\u0027s the name? No, no, no, no."
+    },
+    {
+        "id":  "turn-231",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "66:38",
+        "html":  "Something fever."
+    },
+    {
+        "id":  "turn-232",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "66:40",
+        "html":  "Like chicken, I\u0027m not sure, I don\u0027t know the English name. In Polish it\u0027s like, like chicken something like that. I\u0027m not sure, it\u0027s sometimes it causes... Meningitis as far as I know but it\u0027s mostly in warmer months and since it\u0027s January it\u0027s fine it\u0027s also not like directly recommended only the ones I have are recommended so yeah I\u0027ll be fine."
+    },
+    {
+        "id":  "turn-233",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "67:06",
+        "html":  "Meningitis is crazy crazy."
+    },
+    {
+        "id":  "turn-234",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "67:11",
+        "html":  "Yeah, yeah, so that\u0027s why I considered it, but in the end I was like, okay, it\u0027s not the mosquito season, as far as I know, so it will be fine."
+    },
+    {
+        "id":  "turn-235",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "67:25",
+        "html":  "Anything else, she has. Take, anything raincoat, rain poncho?"
+    },
+    {
+        "id":  "turn-236",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "67:32",
+        "html":  "I will get one there probably."
+    },
+    {
+        "id":  "turn-237",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "67:34",
+        "html":  "\u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003eFair enough\u003c/span\u003e, \u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003efair enough\u003c/span\u003e. You can get them like disposable ones, like they last for like a year, but they\u0027re like $2 in a bag."
+    },
+    {
+        "id":  "turn-238",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "67:40",
+        "html":  "I have one actually, I realized. Yeah, I forgot about it because I bought it like at a theme park because it was raining. So I don\u0027t know actually because there are some water, those water roller coasters and I don\u0027t want them to get wet, so I bought it. Okay, I have that. Yeah, oh gosh, I\u0027m gonna buy so much stuff."
+    },
+    {
+        "id":  "turn-239",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "68:00",
+        "html":  "Flip-flops?"
+    },
+    {
+        "id":  "turn-240",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "68:02",
+        "html":  "Yeah, definitely. I mean, like, swimming suits as well. Also, flip-flops, because the showers probably are communal."
+    },
+    {
+        "id":  "turn-241",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "68:10",
+        "html":  "So... In Asia, everyone walks around in flip-flops."
+    },
+    {
+        "id":  "turn-242",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "68:13",
+        "html":  "Oh, hell nah, no. I walk in regular shoes also because I have those orthopedic insoles. I think that\u0027s what they\u0027re called. I mean, I don\u0027t need them, like, at all, but they\u0027re better, you know, more \u003cspan class=\"vocab-mark\" data-vkey=\"comfortable\" onclick=\"inspectVocab(\u0027comfortable\u0027)\"\u003ecomfortable\u003c/span\u003e when it comes to walking, for walking. So, yeah."
+    },
+    {
+        "id":  "turn-243",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "68:35",
+        "html":  "They wear them because it\u0027s easier to clean your feet because of the rain. Right? You don\u0027t want your shoes and your socks to get wet. And water everywhere. And so you just put them on because at the end of the day, you can just wash off your feet and then waterproof."
+    },
+    {
+        "id":  "turn-244",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "68:53",
+        "html":  "Okay, I see."
+    },
+    {
+        "id":  "turn-245",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "68:55",
+        "html":  "Yeah, just yeah. And anything else? You\u0027re not going to be riding a motorbike, so it\u0027s fine."
+    },
+    {
+        "id":  "turn-246",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "69:02",
+        "html":  "Yeah. Yeah, I think I will just have to buy some cosmetics and maybe some medication as well. And I will be ready. Yeah, I am so glad to get away from Poland and this cold weather. Also, this kind of thing motivates me. I mean, it will also be, you know, on AI about AI, and I absolutely love the topic. So maybe there will be something interesting, you know, to learn, especially I think there are some subjects on like neural pathways and, you know, all of those. So."
+    },
+    {
+        "id":  "turn-247",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "69:35",
+        "html":  "Cool. Cool, cool, cool, cool, cool. So will I see you again before you go?"
+    },
+    {
+        "id":  "turn-248",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "69:40",
+        "html":  "Yes, yeah, actually. One lesson and then I go. Yeah, I mean, I\u0027m curious, very curious about the internet. I mean, access to the internet there. Because, for example, I mean, I know that\u0027s through VPN. You can have access to regular websites. Also, I will have an eSIM card, but we\u0027ll see how that."
+    },
+    {
+        "id":  "turn-249",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "70:02",
+        "html":  "Works out. Yeah, my approach on VPN works perfectly fine."
+    },
+    {
+        "id":  "turn-250",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "70:06",
+        "html":  "No problem. Yeah, \u003cspan class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab(\u0027recommend\u0027)\"\u003erecommend\u003c/span\u003e it to me. I\u0027ll have to still buy. Oh, gosh, I have to buy an eSIM. That is one expensive trip, but that\u0027s okay. That\u0027s okay."
+    },
+    {
+        "id":  "turn-251",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "70:15",
+        "html":  "Sally, Sally\u0027s pretty good."
+    },
+    {
+        "id":  "turn-252",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "70:17",
+        "html":  "Yeah, you know, I use it in London, so it worked out very well. So I\u0027ll get that."
+    },
+    {
+        "id":  "turn-253",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "70:23",
+        "html":  "Okay, well, I have to go because I have to go to the toilet, unfortunately. So sorry to."
+    },
+    {
+        "id":  "turn-254",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "70:26",
+        "html":  "Say. Yeah, it\u0027s not a problem at all. So thank you very much and see you next time. See you."
+    },
+    {
+        "id":  "turn-255",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "70:32",
+        "html":  "Next week."
+    },
+    {
+        "id":  "turn-256",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Hania",
+        "time":  "70:33",
+        "html":  "Take care. Bye-bye."
+    },
+    {
+        "id":  "turn-257",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Louie",
+        "time":  "70:34",
+        "html":  "Goodbye."
+    }
+];
+    const STUDENT_STRENGTHS = [
+    {
+        "time":  "🕒 00:01",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 00:01.",
+        "quote":  "Hania: \"Hello. Oh, hold on. Like, oh, now I can see. Okay. Okay, I\u0027m just fixing the sound. Okay, perfect. How are you today?\""
+    },
+    {
+        "time":  "🕒 32:17",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 32:17.",
+        "quote":  "Hania: \"Yeah, I\u0027ve seen that there are some, and maybe also I\u0027m thinking, but I will have to check the prices, because I\u0027ll be in Shenzhen...\""
+    },
+    {
+        "time":  "🕒 54:04",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 54:04.",
+        "quote":  "Hania: \"I liked it. So that\u0027s what I can tell you. I\u0027m not, you know, I try. If I like something, even though it\u0027s not good, I\u0027ll simply s...\""
+    },
+    {
+        "time":  "🕒 70:26",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 70:26.",
+        "quote":  "Hania: \"Say. Yeah, it\u0027s not a problem at all. So thank you very much and see you next time. See you.\""
+    }
+];
+    const GENTLE_POLISHES = [
+    {
+        "topic":  "Natural Connectors",
+        "said":  "Linking ideas quickly in conversation",
+        "natural":  "Use \u0027actually\u0027, \u0027honestly\u0027, and \u0027fair enough\u0027 to buy thinking time.",
+        "why":  "Natural discourse markers keep speech smooth without rushing."
+    },
+    {
+        "topic":  "Phrasal Verbs in Speech",
+        "said":  "Formal single-word verbs",
+        "natural":  "Mix in \u0027figure out\u0027, \u0027sort out\u0027, and \u0027catch up\u0027.",
+        "why":  "Native speakers rely heavily on phrasal verbs in everyday conversation."
+    }
+];
+    const ASR_FIXES = {
+    "time":  "00:00",
+    "speaker":  "Note-taker",
+    "wrong":  "Preply",
+    "right":  "Preply",
+    "note":  "Automated speech-to-text transcript synced from Krisp AI."
+};
+    const CULTURAL_PLACES = {
+    "meta":  "12-27-2026",
+    "badge":  "Lesson Overview",
+    "title":  "Full Session Transcript \u0026 Vocabulary",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 257 speaking turns and 20 highlighted B2–C2 vocabulary items.",
+    "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
+    "tags":  [
+                 "transcript",
+                 "vocabulary",
+                 "fluency"
+             ]
+};
+    const QUIZ_QUESTIONS = [
+    {
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"In a way that is easy to see or understand.\"?",
+        "options":  [
+                        "obviously",
+                        "honestly",
+                        "absolutely"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027obviously\u0027 (B2) — In a way that is easy to see or understand."
+    },
+    {
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"Used to emphasize that you are speaking sincerely and truthfully.\"?",
+        "options":  [
+                        "honestly",
+                        "absolutely",
+                        "especially"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027honestly\u0027 (B2) — Used to emphasize that you are speaking sincerely and truthfully."
+    },
+    {
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
+        "options":  [
+                        "absolutely",
+                        "especially",
+                        "unfortunately"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
+    },
+    {
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"Particularly; above all others.\"?",
+        "options":  [
+                        "especially",
+                        "unfortunately",
+                        "definitely"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027especially\u0027 (B2) — Particularly; above all others."
+    }
+];
+    const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
+
+    // CORE APPLICATION ENGINE
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Items`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🎙️ ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+      initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      // 1. Natural Strengths
+      const strengthsContainer = document.getElementById('student-strengths-grid');
+      if (strengthsContainer && Array.isArray(STUDENT_STRENGTHS)) {
+        strengthsContainer.innerHTML = STUDENT_STRENGTHS.map(s => {
+          const time = s.time || '⭐ Observed Today';
+          const phrase = s.phrase || s.title || '';
+          const note = s.note || s.desc || s.quote || '';
+          return `
+            <div class="p-4 rounded-2xl bg-white/95 border border-sage-200/90 shadow-sm space-y-1.5 transition hover:border-sage-400">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-sage-700 font-semibold">${time}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-medium">Natural Reflex</span>
+              </div>
+              <div class="font-bold text-slatewarm-900 text-sm leading-snug">${phrase}</div>
+              <p class="text-stone-600 text-xs leading-relaxed">${note}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Gentle Phrasing Polishes
+      const polishesContainer = document.getElementById('gentle-polishes-grid');
+      if (polishesContainer && Array.isArray(GENTLE_POLISHES)) {
+        polishesContainer.innerHTML = GENTLE_POLISHES.map(p => {
+          const topic = p.topic || 'Phrasing Polish';
+          const time = p.time || '';
+          const said = p.said || p.spoken || '';
+          const natural = p.natural || p.polished || '';
+          const why = p.why || p.note || '';
+          const safeAudio = (natural || '').replace(/'/g, "\\'");
+          return `
+            <div class="sanctuary-subcard rounded-2xl p-5 space-y-3 border-l-4 border-l-sage-500 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-sage-800 font-serif text-sm">${topic}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600 border border-parchment-200">🕒 ${time}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600 space-y-1">
+                <div class="font-semibold text-autumn-800 uppercase text-[10px] tracking-wider">In the moment:</div>
+                <div class="italic text-stone-700 font-medium">"${said}"</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-sage-800 uppercase text-[10px] tracking-wider">Natural Polish:</div>
+                  <strong class="text-slatewarm-900 text-sm font-serif">"${natural}"</strong>
+                </div>
+                ${natural ? `<button onclick="speakWord('${safeAudio}')" class="p-2 rounded-xl bg-white text-sage-700 hover:bg-sage-100 border border-sage-200 transition shadow-xs" title="Listen">🔊</button>` : ''}
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed pt-0.5">${why}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. ASR Speech-to-Text Corrections
+      const fixesContainer = document.getElementById('asr-fixes-grid');
+      if (fixesContainer && Array.isArray(ASR_FIXES)) {
+        fixesContainer.innerHTML = ASR_FIXES.map(f => `
+          <div class="sanctuary-subcard rounded-2xl p-4 sm:p-5 space-y-2.5 border-t-4 border-t-autumn-400 shadow-sm hover:border-autumn-500 transition">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-semibold text-autumn-700 px-2 py-0.5 rounded-md bg-autumn-50 border border-autumn-200">${f.speaker}</span>
+              <span class="text-stone-500">🕒 ${f.time}</span>
+            </div>
+            <div class="p-2 rounded-lg bg-parchment-50 border border-parchment-200 text-xs text-stone-500 line-through">
+              Note-taker wrote: "${f.wrong}"
+            </div>
+            <div class="text-sm font-serif font-bold text-sage-800 flex items-center gap-1.5">
+              <span>✨ Said: "${f.right}"</span>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+          </div>
+        `).join('');
+      }
+
+      // 4. Masterclass Topics & Strategy
+      const placesContainer = document.getElementById('cultural-places-grid');
+      if (placesContainer && Array.isArray(CULTURAL_PLACES)) {
+        placesContainer.innerHTML = CULTURAL_PLACES.map(c => `
+          <div class="sanctuary-subcard rounded-2xl p-6 sm:p-7 space-y-4 border-l-4 border-l-autumn-500 shadow-sm hover:border-autumn-600 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono text-autumn-700 font-semibold px-2.5 py-0.5 rounded-full bg-autumn-50 border border-autumn-200">${c.meta}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium border border-autumn-200">${c.badge}</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[1.65rem] font-bold text-slatewarm-900 leading-snug">${c.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200 text-xs sm:text-sm italic text-stone-700 leading-relaxed border-l-2 border-l-autumn-400">
+              ${c.quote}
+            </div>
+            ${c.tags && c.tags.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${c.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-mono border border-sage-200">#${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain || q.exp || ''}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas.getContext('2d');
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      document.getElementById('leaves-label').textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeaderAndHero();
+      renderTranscript();
+      renderVocabGrid();
+      renderFixesAndPlaces();
+      renderFlashcard();
+      renderQuiz();
+      if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey);
+      rebuildLeaves();
+      animateLeaves();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
